@@ -1,0 +1,69 @@
+Slip 08
+
+Q1 · Replace Missing Values
+Dataset: weather.arff
+WEKA Path: Explorer → Preprocess → Filter → unsupervised → attribute → ReplaceMissingValues
+Steps
+1. Preprocess → Open file → weather.arff (if unavailable, check weather.numeric.arff or obtain the supplied dataset; tell examiner which file is used).
+2. Click each predictor attribute and note Missing count. If all zero, report that first.
+3. For a demonstration only, with examiner approval, save a separate copy; Preprocess → Edit; replace a predictor cell with ?; confirm and check missing count.
+4. Filter → Choose → unsupervised → attribute → ReplaceMissingValues → Apply.
+5. Check the same attributes again. Compare missing counts, mean/mode and instance count; save cleaned copy if needed.
+Formulas / Key points
+Numeric replacement: missing numeric → mean
+Nominal replacement: missing nominal → mode
+Explain to examiner
+This preprocessing step fills missing numeric values with mean and missing nominal values with mode without deleting instances.
+Output to verify
+Missing predictor values before = ___; after = ___; instances before/after = ___/___; mean or mode used = ___. All-missing attributes or excluded class require separate handling.
+Viva
+- How are missing values shown in ARFF? – With ?
+- What is mean? – Average of numeric values.
+- What is mode? – Most frequent nominal value.
+- Does this filter remove rows? – No.
+- Why handle missing values? – Many algorithms need complete data.
+
+Q2 · Normalization (0 to 1)
+Dataset: iris.arff
+WEKA Path: Explorer → Preprocess → Filter → unsupervised → attribute → Normalize
+Steps
+1. Preprocess → Open file → iris.arff. Confirm nominal class = class.
+2. Click sepallength; note Minimum, Maximum, Mean and StdDev.
+3. Filter → Choose → unsupervised → attribute → Normalize. Click filter name; scale=1.0, translation=0.0; OK.
+4. Click Apply. Inspect all four numeric attributes; nominal class is unchanged.
+5. Compare the same feature statistics before and after; save normalized copy if requested.
+Formulas / Key points
+Min-Max Normalization: X′ = (X - Xmin) / (Xmax - Xmin)
+Explain to examiner
+Normalization brings numeric features to a common scale from 0 to 1. It is especially useful for KNN, K-Means, SVM and Neural Networks.
+Output to verify
+Standard Iris example: sepal length min 4.3 → 0; max 7.9 → 1; 5.1 → 0.2222. Record actual mean/StdDev before and after.
+Viva
+- What is normalization? – Scaling values to a common range.
+- Why is it used? – To reduce scale differences.
+- Range here? – 0 to 1.
+- Does it change instance count? – No.
+- Which algorithms benefit from it? – KNN, K-Means, SVM, Neural Networks.
+
+Q2 OR · Apriori on weather.nominal.arff
+Dataset: weather.nominal.arff
+WEKA Path: Explorer → Associate → Apriori
+Steps
+1. Preprocess → Open file → weather.nominal.arff (nominal attributes).
+2. Associate → Choose → Apriori; click algorithm name.
+3. Set car=False, numRules=10, metricType=Confidence, minMetric=0.9, lowerBoundMinSupport=0.1, upperBoundMinSupport=1.0, delta=0.05. Click OK.
+4. Click Start. Read Best rules found and record the first three rules and their confidence values.
+5. Interpret A ==> B: among rows containing A, confidence is the fraction also containing B.
+Formulas / Key points
+Support: Support(A→B) = Count(A ∩ B) / N
+Confidence: Confidence(A→B) = Count(A ∩ B) / Count(A)
+Explain to examiner
+Apriori finds frequent itemsets and generates association rules. Higher support usually produces fewer rules; confidence shows reliability of a rule.
+Output to verify
+Example valid standard-weather rule: outlook=overcast 4 ==> play=yes 4; confidence=4/4=1.0; support=4/14. Actual top three and order depend on settings; copy them from WEKA.
+Viva
+- What is Apriori? – An association rule mining algorithm.
+- What is support? – Frequency of an itemset in the dataset.
+- What is confidence? – Reliability of the rule when antecedent occurs.
+- What is antecedent? – Left side of a rule.
+- Where is Apriori used? – Market basket analysis.

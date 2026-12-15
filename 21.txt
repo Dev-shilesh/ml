@@ -1,0 +1,67 @@
+Slip 21
+
+Q1 · J48 with 10-Fold Cross-Validation on cancer.arff
+Dataset: cancer.arff
+WEKA Path: Explorer → Classify → trees → J48
+Steps
+1. Preprocess → Open file → cancer.arff; verify nominal diagnosis/class attribute.
+2. Classify → Choose → trees → J48. Select Use training set; Start and record accuracy.
+3. Keep classifier settings unchanged; select Cross-validation, Folds=10, seed=1; Start.
+4. Compare both outputs. Each fold trains on nine parts and tests the held-out part. Training accuracy can be optimistic.
+Formulas / Key points
+Accuracy: Accuracy = Correctly Classified / Total × 100
+Explain to examiner
+10-fold cross-validation gives a more realistic estimate than training-set evaluation because the model is tested on unseen folds.
+Output to verify
+Training set accuracy = ___%; 10-fold accuracy = ___%; difference = ___ percentage points. Do not assume either numerical value.
+Viva
+- What is cross-validation? – Repeated train-test splits using folds.
+- Why use 10 folds? – Common balance of bias and variance.
+- Why can training accuracy be higher? – Model is evaluated on the same data it learned from.
+- What is overfitting? – Good training performance but poor unseen-data performance.
+- Why use cancer.arff? – It is a classification dataset suitable for evaluation.
+
+Q2 · Apriori – Compare Minimum Support 0.1 vs 0.5
+Dataset: weather.nominal.arff
+WEKA Path: Explorer → Associate → Apriori
+Steps
+1. Preprocess → Open file → weather.nominal.arff.
+2. Associate → Choose → Apriori; click algorithm name.
+3. Set car=False, metricType=Confidence, minMetric=0.9, numRules=1000, lowerBoundMinSupport=0.1, upperBoundMinSupport=1.0, delta=0.9; OK → Start. Record reported support and rule count.
+4. Change ONLY lowerBoundMinSupport to 0.5; keep upperBoundMinSupport=1.0 and delta=0.9. Run again.
+5. Compare reported minimum support and rule counts. Delta=0.9 makes the first tested threshold the chosen lower bound in these runs. If zero rules qualify, record that result.
+6. Do not set upperBoundMinSupport=0.5: that can remove rules with support above 0.5. The requested number of rules caps displayed rules.
+Formulas / Key points
+Support: Support(A→B) = Count(A ∩ B) / N
+Confidence: Confidence(A→B) = Count(A ∩ B) / Count(A)
+Explain to examiner
+Apriori finds frequent itemsets and generates association rules. Higher support usually produces fewer rules; confidence shows reliability of a rule.
+Output to verify
+Run A (minimum support 0.1): ___ rules. Run B (minimum support 0.5): ___ rules. With same metric, higher minimum support cannot increase qualifying rules. Report actual counts, including zero.
+Viva
+- What is Apriori? – An association rule mining algorithm.
+- What is support? – Frequency of an itemset in the dataset.
+- What is confidence? – Reliability of the rule when antecedent occurs.
+- What is antecedent? – Left side of a rule.
+- Where is Apriori used? – Market basket analysis.
+
+Q2 OR · SVM Classification
+Dataset: iris.arff (or another suitable classification dataset)
+WEKA Path: Explorer → Classify → functions → SMO
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → functions → SMO.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and confusion matrix. Default SMO internally handles nominal-to-binary conversion and normalizes numeric inputs; keep defaults for this practice.
+Formulas / Key points
+SVM idea: Find a separating hyperplane with maximum margin
+Explain to examiner
+In WEKA, SMO implements Support Vector Machine for classification. It tries to maximize the margin between classes.
+Output to verify
+SMO accuracy = ___%; confusion matrix = ___.
+Viva
+- What is SVM? – Support Vector Machine.
+- Which WEKA classifier is used? – SMO.
+- Main idea? – Maximum margin hyperplane.
+- Is SVM supervised? – Yes.
+- Why normalize data before SVM? – Helps when scales differ.

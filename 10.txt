@@ -1,0 +1,68 @@
+Slip 10
+
+Q1 · J48 with 10-Fold Cross-Validation on cancer.arff
+Dataset: cancer.arff
+WEKA Path: Explorer → Classify → trees → J48
+Steps
+1. Preprocess → Open file → cancer.arff; verify nominal diagnosis/class attribute.
+2. Classify → Choose → trees → J48. Select Use training set; Start and record accuracy.
+3. Keep classifier settings unchanged; select Cross-validation, Folds=10, seed=1; Start.
+4. Compare both outputs. Each fold trains on nine parts and tests the held-out part. Training accuracy can be optimistic.
+Formulas / Key points
+Accuracy: Accuracy = Correctly Classified / Total × 100
+Explain to examiner
+10-fold cross-validation gives a more realistic estimate than training-set evaluation because the model is tested on unseen folds.
+Output to verify
+Training set accuracy = ___%; 10-fold accuracy = ___%; difference = ___ percentage points. Do not assume either numerical value.
+Viva
+- What is cross-validation? – Repeated train-test splits using folds.
+- Why use 10 folds? – Common balance of bias and variance.
+- Why can training accuracy be higher? – Model is evaluated on the same data it learned from.
+- What is overfitting? – Good training performance but poor unseen-data performance.
+- Why use cancer.arff? – It is a classification dataset suitable for evaluation.
+
+Q2 · Random Forest vs J48
+Dataset: iris.arff
+WEKA Path: Explorer → Classify → trees → J48 / RandomForest
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → trees → J48.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and weighted ROC Area.
+5. Choose trees → RandomForest. Keep the same target, 10 folds and evaluation seed. Click Start.
+6. Compare accuracy and weighted ROC Area from both results.
+Formulas / Key points
+Random Forest idea: Combine many decision trees and aggregate their votes
+Explain to examiner
+J48 builds one decision tree. Random Forest builds many trees on random subsets and combines their predictions, often improving robustness.
+Output to verify
+J48 accuracy/ROC = ___ / ___; RandomForest accuracy/ROC = ___ / ___. Use same folds and dataset; report observed comparison, not a guaranteed winner.
+Viva
+- What is Random Forest? – An ensemble of decision trees.
+- What is an ensemble? – Combination of multiple models.
+- Why can Random Forest outperform J48? – Reduced variance and better generalization.
+- Is J48 single-tree? – Yes.
+- What common metric is compared? – Accuracy (and ROC if needed).
+
+Q2 OR · K-Means Clustering (k=3) on iris.arff
+Dataset: iris.arff
+WEKA Path: Explorer → Cluster → SimpleKMeans
+Steps
+1. Preprocess → Open file → iris.arff.
+2. Cluster → Choose → SimpleKMeans. Click algorithm name: numClusters=3, seed=10, EuclideanDistance, fastDistanceCalc=False; OK.
+3. Select Classes to clusters evaluation and choose class so the label is withheld from inputs. Alternatively Use training set + Ignore attributes → class.
+4. Tick Store clusters for visualization; click Start.
+5. Read Final cluster centroids (four numeric features), cluster counts and SSE.
+6. Right-click result → Visualize cluster assignments.
+Formulas / Key points
+Centroid update: Each centroid is updated as the mean of points in its cluster
+Explain to examiner
+SimpleKMeans groups similar iris records into three clusters and reports centroids for each cluster.
+Output to verify
+Centroids for clusters 0,1,2 = ___; cluster sizes = ___; SSE = ___. Class label must not be used as a clustering feature.
+Viva
+- What is centroid? – Center of a cluster.
+- Why use k=3 here? – Iris naturally has three classes for comparison.
+- Does K-Means use class labels? – No, it is unsupervised.
+- What is within-cluster SSE? – Error from points to centroids.
+- Can clusters differ from original classes? – Yes.

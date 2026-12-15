@@ -1,0 +1,71 @@
+Slip 25
+
+Q1 · Random Forest vs J48
+Dataset: iris.arff
+WEKA Path: Explorer → Classify → trees → J48 / RandomForest
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → trees → J48.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and weighted ROC Area.
+5. Choose trees → RandomForest. Keep the same target, 10 folds and evaluation seed. Click Start.
+6. Compare accuracy and weighted ROC Area from both results.
+Formulas / Key points
+Random Forest idea: Combine many decision trees and aggregate their votes
+Explain to examiner
+J48 builds one decision tree. Random Forest builds many trees on random subsets and combines their predictions, often improving robustness.
+Output to verify
+J48 accuracy/ROC = ___ / ___; RandomForest accuracy/ROC = ___ / ___. Use same folds and dataset; report observed comparison, not a guaranteed winner.
+Viva
+- What is Random Forest? – An ensemble of decision trees.
+- What is an ensemble? – Combination of multiple models.
+- Why can Random Forest outperform J48? – Reduced variance and better generalization.
+- Is J48 single-tree? – Yes.
+- What common metric is compared? – Accuracy (and ROC if needed).
+
+Q2 · K-Means Clustering (k=3) on iris.arff
+Dataset: iris.arff
+WEKA Path: Explorer → Cluster → SimpleKMeans
+Steps
+1. Preprocess → Open file → iris.arff.
+2. Cluster → Choose → SimpleKMeans. Click algorithm name: numClusters=3, seed=10, EuclideanDistance, fastDistanceCalc=False; OK.
+3. Select Classes to clusters evaluation and choose class so the label is withheld from inputs. Alternatively Use training set + Ignore attributes → class.
+4. Tick Store clusters for visualization; click Start.
+5. Read Final cluster centroids (four numeric features), cluster counts and SSE.
+6. Right-click result → Visualize cluster assignments.
+Formulas / Key points
+Centroid update: Each centroid is updated as the mean of points in its cluster
+Explain to examiner
+SimpleKMeans groups similar iris records into three clusters and reports centroids for each cluster.
+Output to verify
+Centroids for clusters 0,1,2 = ___; cluster sizes = ___; SSE = ___. Class label must not be used as a clustering feature.
+Viva
+- What is centroid? – Center of a cluster.
+- Why use k=3 here? – Iris naturally has three classes for comparison.
+- Does K-Means use class labels? – No, it is unsupervised.
+- What is within-cluster SSE? – Error from points to centroids.
+- Can clusters differ from original classes? – Yes.
+
+Q2 OR · Compare Naive Bayes, C4.5 and Neural Network
+Dataset: common dataset such as iris.arff
+WEKA Path: Explorer → Classify
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → bayes → NaiveBayes.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and weighted ROC Area (ROC required for Slip 13).
+5. Choose trees → J48 and run with identical test settings.
+6. Choose functions → MultilayerPerceptron and run with identical test settings.
+7. Compare the three outputs; report the observed best model or tie.
+Formulas / Key points
+Fair comparison: Same dataset + same evaluation settings
+Explain to examiner
+This practical is about comparative evaluation. Use one dataset and identical test settings so the comparison stays fair.
+Output to verify
+Record all three accuracy values and, for Slip 13, all three weighted ROC Area values. Do not claim a winner before running.
+Viva
+- What is C4.5 in WEKA? – J48.
+- Which one is probabilistic? – Naive Bayes.
+- Which one learns complex patterns? – Neural Network.
+- Why compare on same dataset? – For fairness.
+- Which metric is most common here? – Accuracy.

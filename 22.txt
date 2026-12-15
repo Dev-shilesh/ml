@@ -1,0 +1,72 @@
+Slip 22
+
+Q1 · J48 Decision Tree with Tree Visualization
+Dataset: iris.arff
+WEKA Path: Explorer → Classify → trees → J48
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → trees → J48.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy, confusion matrix, number of leaves and tree size.
+5. Right-click the completed result → Visualize tree. Show splits and predicted leaf classes.
+Formulas / Key points
+Split measure: J48 chooses splits that improve class separation
+C4.5 splitting: Gain ratio = Information gain / Split information (when split information > 0).
+Explain to examiner
+J48 is WEKA’s implementation of C4.5 decision tree. It recursively splits the data using the best attribute and produces an interpretable tree.
+Output to verify
+Accuracy = ___%; leaves = ___; tree size = ___. Show actual tree, not the conceptual example.
+Viva
+- What is J48? – WEKA implementation of C4.5 decision tree.
+- What is a leaf node? – Final decision/output node.
+- Why is a decision tree useful? – It is easy to interpret.
+- What is pruning? – Removing weak branches to reduce overfitting.
+- Is J48 supervised? – Yes.
+
+Q2 · Naive Bayes Classification
+Dataset: weather.nominal.arff
+WEKA Path: Explorer → Classify → bayes → NaiveBayes
+Steps
+1. Preprocess → Open file → weather.nominal.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → bayes → NaiveBayes.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Confirm class = play. If needed, select it and rerun.
+5. Record Correctly Classified Instances, accuracy and Confusion Matrix. Rows = actual; columns = predicted.
+Formulas / Key points
+Bayes theorem: P(C|X) = P(X|C) · P(C) / P(X)
+Accuracy: Accuracy = (TP + TN) / (TP + TN + FP + FN) × 100
+Naive Bayes prediction: Choose class maximizing P(C) × ∏ P(xᵢ|C).
+Explain to examiner
+Naive Bayes is a supervised probabilistic classifier. It assumes features are conditionally independent given the class. In WEKA I used 10-fold cross-validation and interpreted the confusion matrix and accuracy.
+Output to verify
+Accuracy = ___%; correct = ___ / ___; confusion matrix = ___. Use the actual WEKA result.
+Viva
+- What is Naive Bayes? – A probabilistic classifier based on Bayes theorem.
+- Why is it called naive? – Because it assumes conditional independence of features given the class.
+- What is a confusion matrix? – A table of actual vs predicted classes.
+- What is accuracy? – Percentage of correctly classified instances.
+- Is it supervised? – Yes.
+
+Q2 OR · Compare Naive Bayes, C4.5 and Neural Network
+Dataset: common dataset such as iris.arff
+WEKA Path: Explorer → Classify
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → bayes → NaiveBayes.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and weighted ROC Area (ROC required for Slip 13).
+5. Choose trees → J48 and run with identical test settings.
+6. Choose functions → MultilayerPerceptron and run with identical test settings.
+7. Compare the three outputs; report the observed best model or tie.
+Formulas / Key points
+Fair comparison: Same dataset + same evaluation settings
+Explain to examiner
+This practical is about comparative evaluation. Use one dataset and identical test settings so the comparison stays fair.
+Output to verify
+Record all three accuracy values and, for Slip 13, all three weighted ROC Area values. Do not claim a winner before running.
+Viva
+- What is C4.5 in WEKA? – J48.
+- Which one is probabilistic? – Naive Bayes.
+- Which one learns complex patterns? – Neural Network.
+- Why compare on same dataset? – For fairness.
+- Which metric is most common here? – Accuracy.

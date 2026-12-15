@@ -1,0 +1,74 @@
+Slip 12
+
+Q1 · Apriori on supermarket.arff
+Dataset: supermarket.arff
+WEKA Path: Explorer → Associate → Apriori
+Steps
+1. Preprocess → Open file → supermarket.arff. Confirm nominal transaction attributes.
+2. Associate → Choose → Apriori; click algorithm name.
+3. Set car=False, outputItemSets=True, numRules=10, metricType=Confidence, minMetric=0.9, lowerBoundMinSupport=0.1, upperBoundMinSupport=1.0, delta=0.05; OK.
+4. Start; inspect frequent itemsets and Best rules found. If insufficient rules, lower confidence/support with examiner approval and note the change.
+5. Interpret actual rules with support/confidence and explain product placement or promotion use.
+Formulas / Key points
+Support: Support(A→B) = Count(A ∩ B) / N
+Confidence: Confidence(A→B) = Count(A ∩ B) / Count(A)
+Explain to examiner
+Association rules from supermarket transactions are useful in market basket analysis, cross-selling and shelf arrangement.
+Output to verify
+Frequent itemsets = ___; top rules = ___; confidence/support = ___. Retail interpretation based on actual products in output.
+Viva
+- What is market basket analysis? – Studying products purchased together.
+- Why use supermarket.arff? – It represents transactional data.
+- What does a strong rule mean? – High support and/or confidence.
+- Business use? – Recommendations and promotions.
+- Which WEKA tab is used? – Associate.
+
+Q2 · Naive Bayes on cancer.arff with Precision and Recall
+Dataset: cancer.arff
+WEKA Path: Explorer → Classify → bayes → NaiveBayes
+Steps
+1. Preprocess → Open file → cancer.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → bayes → NaiveBayes.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Choose and name the positive class from the actual diagnosis labels.
+5. Read Detailed Accuracy By Class and Confusion Matrix; rows actual, columns predicted. Identify TP, FP, FN and TN for that class.
+6. Record its precision and recall, then calculate/interpret the values.
+Formulas / Key points
+Precision: Precision = TP / (TP + FP)
+Recall: Recall = TP / (TP + FN)
+F1 score: F1 = 2PR / (P + R)
+Explain to examiner
+Precision shows correctness among predicted positives; recall shows how many actual positives were found.
+Output to verify
+Positive class = ___; TP/FP/FN/TN = ___; precision = ___; recall = ___; F1 = ___. Use the chosen class row, not weighted average as positive-class score.
+Viva
+- What is precision? – Correct positive predictions over all predicted positives.
+- What is recall? – Correct positive predictions over all actual positives.
+- What is F1-score? – Harmonic mean of precision and recall.
+- Where do we get TP, FP, FN, TN? – From confusion matrix.
+- Why are these useful? – They give better insight than accuracy alone.
+
+Q2 OR · J48 with ROC Curve on weather.nominal.arff
+Dataset: weather.nominal.arff
+WEKA Path: Explorer → Classify → trees → J48
+Steps
+1. Preprocess → Open file → weather.nominal.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → trees → J48.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Confirm class = play. Right-click result → Visualize threshold curve → choose yes (or named positive class).
+5. Ensure X-axis = False Positive Rate and Y-axis = True Positive Rate; read ROC Area.
+6. Interpret sensitivity, specificity = 1 − FPR, and AUC.
+Formulas / Key points
+Sensitivity / TPR: TPR = TP / (TP + FN)
+Specificity: TN / (TN + FP)
+False Positive Rate: FPR = 1 - Specificity
+Explain to examiner
+ROC curve plots true positive rate against false positive rate. Better classifiers push the curve closer to the top-left corner.
+Output to verify
+Positive class = ___; ROC Area = ___; sensitivity = ___; specificity = ___ at a chosen threshold. Show actual ROC plot.
+Viva
+- What is ROC? – Receiver Operating Characteristic curve.
+- What is ROC area? – Overall separability measure.
+- What is sensitivity? – True positive rate.
+- What is specificity? – True negative rate.
+- Ideal ROC curve? – Near top-left.

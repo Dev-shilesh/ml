@@ -1,0 +1,69 @@
+Slip 13
+
+Q1 · Compare J48, Naive Bayes and Random Forest
+Dataset: iris.arff
+WEKA Path: Explorer → Classify
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → trees → J48.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and weighted ROC Area (ROC required for Slip 13).
+5. Choose bayes → NaiveBayes and run with identical test settings.
+6. Choose trees → RandomForest and run with identical test settings.
+7. Compare the three outputs; report the observed best model or tie.
+Formulas / Key points
+Rule: Use same dataset and same evaluation method for fair comparison
+Explain to examiner
+This is a fair model comparison task. Keep test settings same for all three classifiers and compare metrics.
+Output to verify
+Record all three accuracy values and, for Slip 13, all three weighted ROC Area values. Do not claim a winner before running.
+Viva
+- Why keep same evaluation settings? – For fair comparison.
+- Which classifier is probabilistic? – Naive Bayes.
+- Which one is tree-based? – J48 and Random Forest.
+- Which one is ensemble? – Random Forest.
+- Which metrics are compared? – Accuracy and ROC area.
+
+Q2 · Scatter Plot Visualization on iris.arff
+Dataset: iris.arff
+WEKA Path: Explorer → Visualize
+Steps
+1. Preprocess → Open file → iris.arff.
+2. Visualize tab → click plot for petallength vs petalwidth.
+3. In the detailed plot set X=petallength, Y=petalwidth, Colour=class.
+4. Inspect Setosa separation and Versicolor/Virginica overlap; show the plot.
+Formulas / Key points
+Observation rule: Separated groups indicate good class separability
+Explain to examiner
+The scatter plot helps visually inspect class distribution. Setosa is usually clearly separated while Versicolor and Virginica may overlap slightly.
+Output to verify
+Show actual scatter plot with axis labels and class colours. No training or accuracy required.
+Viva
+- Why use a scatter plot? – To visualize relation between two attributes.
+- Which dataset? – iris.arff.
+- What is seen here? – Class clusters and overlap.
+- Why colour by class? – To distinguish categories.
+- What does overlap mean? – Classes are harder to separate.
+
+Q2 OR · Save and Reload J48 Model
+Dataset: cancer.arff
+WEKA Path: Explorer → Classify → J48
+Steps
+1. Preprocess → Open file → cancer.arff; select nominal class.
+2. Classify → trees → J48; select Use training set; Start.
+3. Right-click result → Save model → cancer.model.
+4. Right-click Result list → Load model → select cancer.model.
+5. Test options → Supplied test set → Set → Open file; select a test ARFF with matching attribute types, order, nominal values and class.
+6. Right-click loaded result → Re-evaluate model on current test set. Show output; no retraining needed. Use held-out data for valid future performance, not training data.
+Formulas / Key points
+Purpose: Model persistence allows reuse without retraining
+Explain to examiner
+Saving the model stores the trained classifier on disk. Loading it later avoids retraining and supports future predictions.
+Output to verify
+Saved file = cancer.model; loaded model = J48; test result = ___. Test labels required to calculate accuracy.
+Viva
+- Why save a model? – For reuse later.
+- What is model persistence? – Storing a trained model.
+- Can loaded model be used again? – Yes.
+- Do we retrain after loading? – Not necessary for reuse.
+- Which classifier is saved here? – J48.

@@ -1,0 +1,67 @@
+Slip 23
+
+Q1 · KNN Classification (k=3 vs k=5)
+Dataset: iris.arff
+WEKA Path: Explorer → Classify → lazy → IBk
+Steps
+1. Preprocess → Open file → iris.arff; target class = class.
+2. Classify → Choose → lazy → IBk. Click classifier name; set KNN=3 and crossValidate=False (disable internal K selection); keep distance weighting and search method unchanged.
+3. Test options → Cross-validation, folds=10; seed=1. Click Start; note accuracy.
+4. Click IBk options; change KNN=5 only. Repeat with same test settings.
+5. Compare accuracies and confusion matrices; explain the better result or tie.
+Formulas / Key points
+Euclidean distance: d(x,y) = √Σ(xᵢ - yᵢ)²
+Explain to examiner
+KNN classifies a new instance using the majority class of its nearest neighbors. Different K values change sensitivity and smoothing.
+Output to verify
+K=3: ___%; K=5: ___%. Better K = ___ (or tie). IBk Euclidean distance normalizes numeric ranges by default.
+Viva
+- What is KNN? – A lazy instance-based classifier.
+- What does K mean? – Number of nearest neighbors.
+- Why compare K=3 and K=5? – To find better performance.
+- Does KNN need normalization? – Usually yes.
+- Why is it called lazy? – Model is not built in advance.
+
+Q2 · C4.5 Decision Tree Classification
+Dataset: Use WEKA classification dataset (commonly iris.arff)
+WEKA Path: Explorer → Classify → trees → J48
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → trees → J48.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy, confusion matrix, number of leaves and tree size.
+5. Right-click the completed result → Visualize tree. Show splits and predicted leaf classes.
+Formulas / Key points
+Note: In WEKA, J48 is the C4.5 decision tree implementation
+C4.5 splitting: Gain ratio = Information gain / Split information (when split information > 0).
+Explain to examiner
+This is a standard decision tree classification practical using WEKA’s J48 classifier.
+Output to verify
+Accuracy = ___%; leaves = ___; tree size = ___. Show actual tree, not the conceptual example.
+Viva
+- What is C4.5? – Decision tree algorithm.
+- What is the WEKA implementation name? – J48.
+- What is a decision node? – Node where attribute-based split happens.
+- Can the tree be visualized? – Yes.
+- Is it supervised? – Yes.
+
+Q2 OR · J48 with 10-Fold Cross-Validation on cancer.arff
+Dataset: cancer.arff
+WEKA Path: Explorer → Classify → trees → J48
+Steps
+1. Preprocess → Open file → cancer.arff; verify nominal diagnosis/class attribute.
+2. Classify → Choose → trees → J48. Select Use training set; Start and record accuracy.
+3. Keep classifier settings unchanged; select Cross-validation, Folds=10, seed=1; Start.
+4. Compare both outputs. Each fold trains on nine parts and tests the held-out part. Training accuracy can be optimistic.
+Formulas / Key points
+Accuracy: Accuracy = Correctly Classified / Total × 100
+Explain to examiner
+10-fold cross-validation gives a more realistic estimate than training-set evaluation because the model is tested on unseen folds.
+Output to verify
+Training set accuracy = ___%; 10-fold accuracy = ___%; difference = ___ percentage points. Do not assume either numerical value.
+Viva
+- What is cross-validation? – Repeated train-test splits using folds.
+- Why use 10 folds? – Common balance of bias and variance.
+- Why can training accuracy be higher? – Model is evaluated on the same data it learned from.
+- What is overfitting? – Good training performance but poor unseen-data performance.
+- Why use cancer.arff? – It is a classification dataset suitable for evaluation.

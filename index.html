@@ -1,0 +1,877 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ML Slips</title><style>
+:root{--bg:#f6f8fb;--panel:#ffffff;--ink:#192331;--muted:#5e6b7a;--line:#d7e0ea;--accent:#1f6feb;--accent2:#0b57d0;--soft:#eef5ff;}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:30;background:rgba(246,248,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px}
+.slips{display:flex;gap:8px;overflow:auto;padding-bottom:4px;scrollbar-width:thin}
+.slipbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;min-width:56px;font-weight:700;cursor:pointer}
+.slipbtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1120px;margin:0 auto;padding:14px}
+.slip{display:none;gap:14px;flex-direction:column}
+.slip.active{display:flex}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sliplabel{font-size:1.1rem;font-weight:800}
+.copybtn{border:none;background:var(--accent2);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(16,24,40,.05)}
+.qhead{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.diagram{background:var(--soft);border:1px solid #cfe0ff;border-radius:14px;padding:10px;margin-bottom:12px;overflow:auto}
+.diagram svg{width:100%;height:auto;stroke:var(--ink);fill:none} .diagram text{fill:var(--ink);font-size:11px;font-family:system-ui,sans-serif}
+.grid2{display:grid;grid-template-columns:1.2fr .9fr;gap:16px} @media (max-width:820px){.grid2{grid-template-columns:1fr}}
+h4{margin:0 0 8px;font-size:1rem} ol,ul{margin:0;padding-left:20px} li{margin:5px 0} p{margin:0;color:var(--ink)}
+.formula{background:#f9fbff;border:1px dashed #b7cdf2;border-radius:12px;padding:10px 12px;margin:8px 0}
+.formula .label{font-size:.88rem;color:var(--muted);font-weight:700;margin-bottom:4px} code{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95rem}
+.toast{position:fixed;right:14px;bottom:14px;background:#111827;color:#fff;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none} .toast.show{opacity:1;transform:none}
+
+html{scroll-behavior:auto} .slips{display:grid;grid-template-columns:repeat(12,minmax(42px,1fr));max-width:1120px;margin:auto;overflow:visible;padding:0} .slipbtn{min-width:0;padding:10px 6px;font-size:16px} .diagram{max-width:650px;margin:8px auto 14px} .diagram-note{font-size:12px;color:var(--muted);text-align:center;margin-top:5px} .diagram svg text{stroke:none} .qcard section{margin-top:12px} .qhead{font-size:1.1rem} #bloggerRequiredSection{display:none!important} .slipbtn:focus-visible,.copybtn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px} @media(max-width:660px){.slips{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.top{padding:7px}.slipbtn{padding:8px 3px}main{padding:10px}.qcard{padding:12px}.diagram{padding:7px}}
+.qcard h4:not(:first-child){margin-top:12px}
+</style></head><body>
+<div class="top"><div class="slips"><button class="slipbtn active" data-target="slip-1" type="button" data-slip-button="1" aria-pressed="true">1</button><button class="slipbtn" data-target="slip-2" type="button" data-slip-button="2" aria-pressed="false">2</button><button class="slipbtn" data-target="slip-8" type="button" data-slip-button="8" aria-pressed="false">8</button><button class="slipbtn" data-target="slip-9" type="button" data-slip-button="9" aria-pressed="false">9</button><button class="slipbtn" data-target="slip-10" type="button" data-slip-button="10" aria-pressed="false">10</button><button class="slipbtn" data-target="slip-12" type="button" data-slip-button="12" aria-pressed="false">12</button><button class="slipbtn" data-target="slip-13" type="button" data-slip-button="13" aria-pressed="false">13</button><button class="slipbtn" data-target="slip-21" type="button" data-slip-button="21" aria-pressed="false">21</button><button class="slipbtn" data-target="slip-22" type="button" data-slip-button="22" aria-pressed="false">22</button><button class="slipbtn" data-target="slip-23" type="button" data-slip-button="23" aria-pressed="false">23</button><button class="slipbtn" data-target="slip-24" type="button" data-slip-button="24" aria-pressed="false">24</button><button class="slipbtn" data-target="slip-25" type="button" data-slip-button="25" aria-pressed="false">25</button></div></div>
+
+<main>
+    <section class="slip active" id="slip-1" data-slip="1" aria-hidden="false">
+      <div class="toolbar"><span class="sliplabel">Slip 01</span><button class="copybtn" data-copy="1" type="button">Copy Slip 01</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · Naive Bayes Classification</div>
+      <div class="meta"><span><b>Dataset:</b> weather.nominal.arff</span><span><b>WEKA Path:</b> Explorer → Classify → bayes → NaiveBayes</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Input features</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">Class probabilities</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Highest probability</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → weather.nominal.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → bayes → NaiveBayes.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Confirm class = play. If needed, select it and rerun.</li><li>Record Correctly Classified Instances, accuracy and Confusion Matrix. Rows = actual; columns = predicted.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Bayes theorem</div><code>P(C|X) = P(X|C) · P(C) / P(X)</code></div><div class="formula"><div class="label">Accuracy</div><code>Accuracy = (TP + TN) / (TP + TN + FP + FN) × 100</code></div>
+          <div class="formula"><div class="label">Naive Bayes prediction</div><code>Choose class maximizing P(C) × ∏ P(xᵢ|C).</code></div><h4>Explain to examiner</h4>
+          <p>Naive Bayes is a supervised probabilistic classifier. It assumes features are conditionally independent given the class. In WEKA I used 10-fold cross-validation and interpreted the confusion matrix and accuracy.</p>
+        <h4>Output to verify</h4><p>Accuracy = ___%; correct = ___ / ___; confusion matrix = ___. Use the actual WEKA result.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is Naive Bayes? – A probabilistic classifier based on Bayes theorem.</li><li>Why is it called naive? – Because it assumes conditional independence of features given the class.</li><li>What is a confusion matrix? – A table of actual vs predicted classes.</li><li>What is accuracy? – Percentage of correctly classified instances.</li><li>Is it supervised? – Yes.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Neural Network with Attribute Selection</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify → functions → MultilayerPerceptron</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 160" role="img" aria-label="Conceptual diagram"><path d="M60 35 L190 40" stroke="#94a3b8"></path><path d="M60 35 L190 87" stroke="#94a3b8"></path><path d="M60 35 L190 134" stroke="#94a3b8"></path><path d="M60 70 L190 40" stroke="#94a3b8"></path><path d="M60 70 L190 87" stroke="#94a3b8"></path><path d="M60 70 L190 134" stroke="#94a3b8"></path><path d="M60 105 L190 40" stroke="#94a3b8"></path><path d="M60 105 L190 87" stroke="#94a3b8"></path><path d="M60 105 L190 134" stroke="#94a3b8"></path><path d="M60 140 L190 40" stroke="#94a3b8"></path><path d="M60 140 L190 87" stroke="#94a3b8"></path><path d="M60 140 L190 134" stroke="#94a3b8"></path><path d="M190 40 L320 40" stroke="#94a3b8"></path><path d="M190 40 L320 87" stroke="#94a3b8"></path><path d="M190 40 L320 134" stroke="#94a3b8"></path><path d="M190 87 L320 40" stroke="#94a3b8"></path><path d="M190 87 L320 87" stroke="#94a3b8"></path><path d="M190 87 L320 134" stroke="#94a3b8"></path><path d="M190 134 L320 40" stroke="#94a3b8"></path><path d="M190 134 L320 87" stroke="#94a3b8"></path><path d="M190 134 L320 134" stroke="#94a3b8"></path><circle cx="60" cy="35" r="13" style="fill:#dbeafe"></circle><text x="60" y="39" text-anchor="middle">X1</text><circle cx="60" cy="70" r="13" style="fill:#dbeafe"></circle><text x="60" y="74" text-anchor="middle">X2</text><circle cx="60" cy="105" r="13" style="fill:#dbeafe"></circle><text x="60" y="109" text-anchor="middle">X3</text><circle cx="60" cy="140" r="13" style="fill:#dbeafe"></circle><text x="60" y="144" text-anchor="middle">X4</text><circle cx="190" cy="40" r="13" style="fill:#ede9fe"></circle><text x="190" y="44" text-anchor="middle">H1</text><circle cx="190" cy="87" r="13" style="fill:#ede9fe"></circle><text x="190" y="91" text-anchor="middle">H2</text><circle cx="190" cy="134" r="13" style="fill:#ede9fe"></circle><text x="190" y="138" text-anchor="middle">H3</text><circle cx="320" cy="40" r="13" style="fill:#dcfce7"></circle><text x="320" y="44" text-anchor="middle">Y1</text><circle cx="320" cy="87" r="13" style="fill:#dcfce7"></circle><text x="320" y="91" text-anchor="middle">Y2</text><circle cx="320" cy="134" r="13" style="fill:#dcfce7"></circle><text x="320" y="138" text-anchor="middle">Y3</text><text x="60" y="12" text-anchor="middle">4 features</text><text x="190" y="12" text-anchor="middle">Hidden layer</text><text x="320" y="12" text-anchor="middle">3 classes</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → functions → MultilayerPerceptron.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and confusion matrix.</li><li>Choose meta → AttributeSelectedClassifier; click its name to open options.</li><li>Set classifier = MultilayerPerceptron (same settings as first run), evaluator = CfsSubsetEval and search = BestFirst; confirm each dialog with OK.</li><li>Use the same 10 folds and evaluation seed. Click Start and compare both accuracies.</li><li>To display a selected feature subset separately: Select attributes → CfsSubsetEval + BestFirst → Start (full-data demonstration only).</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Neuron output</div><code>y = f(Σ wᵢxᵢ + b)</code></div>
+          <h4>Explain to examiner</h4>
+          <p>This practical compares Neural Network performance with and without attribute selection. Attribute selection removes redundant features and may improve or sometimes reduce accuracy.</p>
+        <h4>Output to verify</h4><p>MLP accuracy = ___%; attribute-selected MLP accuracy = ___%; difference = ___ percentage points. Selection is fitted inside training folds in the meta-classifier; accuracy may rise, fall or stay unchanged.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is MLP? – Multilayer Perceptron, a feed-forward neural network.</li><li>What is attribute selection? – Selecting relevant features only.</li><li>What is backpropagation? – A method to update weights using prediction error.</li><li>Does attribute selection always improve accuracy? – No, it depends on the dataset.</li><li>Which search method is used here? – BestFirst.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · EM Clustering</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Cluster → EM</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100"><rect x="20" y="30" width="95" height="40" rx="10"></rect><text x="67" y="54" text-anchor="middle">Initialize</text><path d="M115 50 H165"></path><rect x="165" y="30" width="90" height="40" rx="10"></rect><text x="210" y="54" text-anchor="middle">E-Step</text><path d="M255 50 H305"></path><rect x="305" y="30" width="90" height="40" rx="10"></rect><text x="350" y="54" text-anchor="middle">M-Step</text><path d="M350 70 C350 95,210 95,210 78" fill="none"></path></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff.</li><li>Cluster → Choose → EM. Click algorithm name; set numClusters = 3; click OK.</li><li>Select Classes to clusters evaluation; choose the nominal class attribute (class). It is withheld from clustering.</li><li>Tick Store clusters for visualization. Click Start.</li><li>Read clustered instances, classes-to-clusters matrix, cluster-to-class mapping and incorrectly clustered instances.</li><li>Right-click result → Visualize cluster assignments; choose petallength and petalwidth.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">EM idea</div><code>Repeat E-step and M-step until convergence</code></div>
+          <div class="formula"><div class="label">Label agreement (not test accuracy)</div><code>(Total − incorrectly clustered instances) / Total × 100</code></div><h4>Explain to examiner</h4>
+          <p>EM is an unsupervised probabilistic clustering algorithm. In E-step it estimates membership probabilities and in M-step it updates cluster parameters.</p>
+        <h4>Output to verify</h4><p>Cluster count = ___; class-to-cluster matrix = ___; incorrectly clustered = ___; agreement = ___%. Unlabeled clustering has no ordinary classification accuracy.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is EM? – Expectation Maximization.</li><li>Is EM supervised? – No.</li><li>What happens in E-step? – Expected cluster membership is computed.</li><li>What happens in M-step? – Parameters are updated to maximize likelihood.</li><li>EM vs K-Means? – EM gives soft probabilistic assignment, K-Means gives hard assignment.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-2" data-slip="2" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 02</span><button class="copybtn" data-copy="2" type="button">Copy Slip 02</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · Neural Network with Attribute Selection</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify → functions → MultilayerPerceptron</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 160" role="img" aria-label="Conceptual diagram"><path d="M60 35 L190 40" stroke="#94a3b8"></path><path d="M60 35 L190 87" stroke="#94a3b8"></path><path d="M60 35 L190 134" stroke="#94a3b8"></path><path d="M60 70 L190 40" stroke="#94a3b8"></path><path d="M60 70 L190 87" stroke="#94a3b8"></path><path d="M60 70 L190 134" stroke="#94a3b8"></path><path d="M60 105 L190 40" stroke="#94a3b8"></path><path d="M60 105 L190 87" stroke="#94a3b8"></path><path d="M60 105 L190 134" stroke="#94a3b8"></path><path d="M60 140 L190 40" stroke="#94a3b8"></path><path d="M60 140 L190 87" stroke="#94a3b8"></path><path d="M60 140 L190 134" stroke="#94a3b8"></path><path d="M190 40 L320 40" stroke="#94a3b8"></path><path d="M190 40 L320 87" stroke="#94a3b8"></path><path d="M190 40 L320 134" stroke="#94a3b8"></path><path d="M190 87 L320 40" stroke="#94a3b8"></path><path d="M190 87 L320 87" stroke="#94a3b8"></path><path d="M190 87 L320 134" stroke="#94a3b8"></path><path d="M190 134 L320 40" stroke="#94a3b8"></path><path d="M190 134 L320 87" stroke="#94a3b8"></path><path d="M190 134 L320 134" stroke="#94a3b8"></path><circle cx="60" cy="35" r="13" style="fill:#dbeafe"></circle><text x="60" y="39" text-anchor="middle">X1</text><circle cx="60" cy="70" r="13" style="fill:#dbeafe"></circle><text x="60" y="74" text-anchor="middle">X2</text><circle cx="60" cy="105" r="13" style="fill:#dbeafe"></circle><text x="60" y="109" text-anchor="middle">X3</text><circle cx="60" cy="140" r="13" style="fill:#dbeafe"></circle><text x="60" y="144" text-anchor="middle">X4</text><circle cx="190" cy="40" r="13" style="fill:#ede9fe"></circle><text x="190" y="44" text-anchor="middle">H1</text><circle cx="190" cy="87" r="13" style="fill:#ede9fe"></circle><text x="190" y="91" text-anchor="middle">H2</text><circle cx="190" cy="134" r="13" style="fill:#ede9fe"></circle><text x="190" y="138" text-anchor="middle">H3</text><circle cx="320" cy="40" r="13" style="fill:#dcfce7"></circle><text x="320" y="44" text-anchor="middle">Y1</text><circle cx="320" cy="87" r="13" style="fill:#dcfce7"></circle><text x="320" y="91" text-anchor="middle">Y2</text><circle cx="320" cy="134" r="13" style="fill:#dcfce7"></circle><text x="320" y="138" text-anchor="middle">Y3</text><text x="60" y="12" text-anchor="middle">4 features</text><text x="190" y="12" text-anchor="middle">Hidden layer</text><text x="320" y="12" text-anchor="middle">3 classes</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → functions → MultilayerPerceptron.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and confusion matrix.</li><li>Choose meta → AttributeSelectedClassifier; click its name to open options.</li><li>Set classifier = MultilayerPerceptron (same settings as first run), evaluator = CfsSubsetEval and search = BestFirst; confirm each dialog with OK.</li><li>Use the same 10 folds and evaluation seed. Click Start and compare both accuracies.</li><li>To display a selected feature subset separately: Select attributes → CfsSubsetEval + BestFirst → Start (full-data demonstration only).</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Neuron output</div><code>y = f(Σ wᵢxᵢ + b)</code></div>
+          <h4>Explain to examiner</h4>
+          <p>This practical compares Neural Network performance with and without attribute selection. Attribute selection removes redundant features and may improve or sometimes reduce accuracy.</p>
+        <h4>Output to verify</h4><p>MLP accuracy = ___%; attribute-selected MLP accuracy = ___%; difference = ___ percentage points. Selection is fitted inside training folds in the meta-classifier; accuracy may rise, fall or stay unchanged.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is MLP? – Multilayer Perceptron, a feed-forward neural network.</li><li>What is attribute selection? – Selecting relevant features only.</li><li>What is backpropagation? – A method to update weights using prediction error.</li><li>Does attribute selection always improve accuracy? – No, it depends on the dataset.</li><li>Which search method is used here? – BestFirst.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Sales Data Clustering – K-Means + Elbow Method</div>
+      <div class="meta"><span><b>Dataset:</b> sales_data_sample.csv</span><span><b>WEKA Path:</b> Explorer → Preprocess → Cluster → SimpleKMeans</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 190" role="img" aria-label="Conceptual diagram"><path d="M50 10 V150 H400"></path><polyline points="65,22 120,77 175,118 230,128 285,135 340,140 395,143" stroke="#2563eb" stroke-width="2.5"></polyline><circle cx="175" cy="118" r="5" stroke="#15803d" stroke-width="2"></circle><text x="185" y="104">Example elbow: K=3</text><text x="225" y="180" text-anchor="middle">Number of clusters (K)</text><text x="20" y="82" transform="rotate(-90 20 82)" text-anchor="middle">SSE</text><text x="65" y="165" text-anchor="middle">1</text><text x="120" y="165" text-anchor="middle">2</text><text x="175" y="165" text-anchor="middle">3</text><text x="230" y="165" text-anchor="middle">4</text><text x="285" y="165" text-anchor="middle">5</text><text x="340" y="165" text-anchor="middle">6</text><text x="395" y="165" text-anchor="middle">7</text></svg><p class="diagram-note">Illustrative elbow; plot actual SSE values from WEKA.</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → sales_data_sample.csv (CSV filter if necessary). If CSV fails due to encoding, save a UTF-8 copy.</li><li>Keep numeric QUANTITYORDERED and SALES; tick all other attributes and Remove.</li><li>Set class to No class for preprocessing. Apply unsupervised → attribute → ReplaceMissingValues if necessary; apply Normalize (scale=1, translation=0).</li><li>Cluster → Choose → SimpleKMeans; click algorithm name. Set numClusters=1, seed=10, distanceFunction=EuclideanDistance, fastDistanceCalc=False. Keep other settings fixed.</li><li>Select Use training set; tick Store clusters for visualization. Start; note Within cluster sum of squared errors.</li><li>Repeat with numClusters=2,3,4,5,6,7,8; keep all other settings identical.</li><li>Plot K (X-axis) against SSE (Y-axis) using the recorded results. Choose the elbow if visible; no fixed K is guaranteed.</li><li>Set chosen K and run final model; show centroids, counts and Visualize cluster assignments.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Euclidean distance</div><code>d(x,y) = √Σ(xᵢ - yᵢ)²</code></div><div class="formula"><div class="label">SSE</div><code>SSE = Σ Σ ||x - μ||²</code></div>
+          <h4>Explain to examiner</h4>
+          <p>K-Means groups similar transactions. The elbow method selects a practical value of K by checking where SSE starts decreasing slowly.</p>
+        <h4>Output to verify</h4><p>SSE for K=1…8 = ___; chosen K = ___; final centroids and counts = ___. Graph is illustrative; plot actual values. K-Means is the selected permitted method; hierarchical clustering is not required for this solution.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is K in K-Means? – Number of clusters.</li><li>Why normalize data? – To avoid dominance due to feature scale differences.</li><li>What is SSE? – Sum of squared distances from points to centroids.</li><li>What is the elbow method? – Select K where SSE reduction starts flattening.</li><li>Is clustering supervised? – No.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · EM Clustering</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Cluster → EM</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100"><rect x="20" y="30" width="95" height="40" rx="10"></rect><text x="67" y="54" text-anchor="middle">Initialize</text><path d="M115 50 H165"></path><rect x="165" y="30" width="90" height="40" rx="10"></rect><text x="210" y="54" text-anchor="middle">E-Step</text><path d="M255 50 H305"></path><rect x="305" y="30" width="90" height="40" rx="10"></rect><text x="350" y="54" text-anchor="middle">M-Step</text><path d="M350 70 C350 95,210 95,210 78" fill="none"></path></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff.</li><li>Cluster → Choose → EM. Click algorithm name; set numClusters = 3; click OK.</li><li>Select Classes to clusters evaluation; choose the nominal class attribute (class). It is withheld from clustering.</li><li>Tick Store clusters for visualization. Click Start.</li><li>Read clustered instances, classes-to-clusters matrix, cluster-to-class mapping and incorrectly clustered instances.</li><li>Right-click result → Visualize cluster assignments; choose petallength and petalwidth.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">EM idea</div><code>Repeat E-step and M-step until convergence</code></div>
+          <div class="formula"><div class="label">Label agreement (not test accuracy)</div><code>(Total − incorrectly clustered instances) / Total × 100</code></div><h4>Explain to examiner</h4>
+          <p>EM is an unsupervised probabilistic clustering algorithm. In E-step it estimates membership probabilities and in M-step it updates cluster parameters.</p>
+        <h4>Output to verify</h4><p>Cluster count = ___; class-to-cluster matrix = ___; incorrectly clustered = ___; agreement = ___%. Unlabeled clustering has no ordinary classification accuracy.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is EM? – Expectation Maximization.</li><li>Is EM supervised? – No.</li><li>What happens in E-step? – Expected cluster membership is computed.</li><li>What happens in M-step? – Parameters are updated to maximize likelihood.</li><li>EM vs K-Means? – EM gives soft probabilistic assignment, K-Means gives hard assignment.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-8" data-slip="8" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 08</span><button class="copybtn" data-copy="8" type="button">Copy Slip 08</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · Replace Missing Values</div>
+      <div class="meta"><span><b>Dataset:</b> weather.arff</span><span><b>WEKA Path:</b> Explorer → Preprocess → Filter → unsupervised → attribute → ReplaceMissingValues</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">30, 20, ?</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">Mean = 25</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">30, 20, 25</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → weather.arff (if unavailable, check weather.numeric.arff or obtain the supplied dataset; tell examiner which file is used).</li><li>Click each predictor attribute and note Missing count. If all zero, report that first.</li><li>For a demonstration only, with examiner approval, save a separate copy; Preprocess → Edit; replace a predictor cell with ?; confirm and check missing count.</li><li>Filter → Choose → unsupervised → attribute → ReplaceMissingValues → Apply.</li><li>Check the same attributes again. Compare missing counts, mean/mode and instance count; save cleaned copy if needed.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Numeric replacement</div><code>missing numeric → mean</code></div><div class="formula"><div class="label">Nominal replacement</div><code>missing nominal → mode</code></div>
+          <h4>Explain to examiner</h4>
+          <p>This preprocessing step fills missing numeric values with mean and missing nominal values with mode without deleting instances.</p>
+        <h4>Output to verify</h4><p>Missing predictor values before = ___; after = ___; instances before/after = ___/___; mean or mode used = ___. All-missing attributes or excluded class require separate handling.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>How are missing values shown in ARFF? – With ?</li><li>What is mean? – Average of numeric values.</li><li>What is mode? – Most frequent nominal value.</li><li>Does this filter remove rows? – No.</li><li>Why handle missing values? – Many algorithms need complete data.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Normalization (0 to 1)</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Preprocess → Filter → unsupervised → attribute → Normalize</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">4.3, 5.1, 7.9</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">Min-max scaling</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">0, 0.222, 1</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Confirm nominal class = class.</li><li>Click sepallength; note Minimum, Maximum, Mean and StdDev.</li><li>Filter → Choose → unsupervised → attribute → Normalize. Click filter name; scale=1.0, translation=0.0; OK.</li><li>Click Apply. Inspect all four numeric attributes; nominal class is unchanged.</li><li>Compare the same feature statistics before and after; save normalized copy if requested.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Min-Max Normalization</div><code>X′ = (X - Xmin) / (Xmax - Xmin)</code></div>
+          <h4>Explain to examiner</h4>
+          <p>Normalization brings numeric features to a common scale from 0 to 1. It is especially useful for KNN, K-Means, SVM and Neural Networks.</p>
+        <h4>Output to verify</h4><p>Standard Iris example: sepal length min 4.3 → 0; max 7.9 → 1; 5.1 → 0.2222. Record actual mean/StdDev before and after.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is normalization? – Scaling values to a common range.</li><li>Why is it used? – To reduce scale differences.</li><li>Range here? – 0 to 1.</li><li>Does it change instance count? – No.</li><li>Which algorithms benefit from it? – KNN, K-Means, SVM, Neural Networks.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · Apriori on weather.nominal.arff</div>
+      <div class="meta"><span><b>Dataset:</b> weather.nominal.arff</span><span><b>WEKA Path:</b> Explorer → Associate → Apriori</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 110"><rect x="12" y="30" width="95" height="42" rx="10"></rect><text x="60" y="55" text-anchor="middle">Transactions</text><path d="M107 51 H165"></path><rect x="165" y="30" width="95" height="42" rx="10"></rect><text x="212" y="55" text-anchor="middle">Itemsets</text><path d="M260 51 H318"></path><rect x="318" y="30" width="90" height="42" rx="10"></rect><text x="363" y="55" text-anchor="middle">Rules</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → weather.nominal.arff (nominal attributes).</li><li>Associate → Choose → Apriori; click algorithm name.</li><li>Set car=False, numRules=10, metricType=Confidence, minMetric=0.9, lowerBoundMinSupport=0.1, upperBoundMinSupport=1.0, delta=0.05. Click OK.</li><li>Click Start. Read Best rules found and record the first three rules and their confidence values.</li><li>Interpret A ==&gt; B: among rows containing A, confidence is the fraction also containing B.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Support</div><code>Support(A→B) = Count(A ∩ B) / N</code></div><div class="formula"><div class="label">Confidence</div><code>Confidence(A→B) = Count(A ∩ B) / Count(A)</code></div>
+          <h4>Explain to examiner</h4>
+          <p>Apriori finds frequent itemsets and generates association rules. Higher support usually produces fewer rules; confidence shows reliability of a rule.</p>
+        <h4>Output to verify</h4><p>Example valid standard-weather rule: outlook=overcast 4 ==&gt; play=yes 4; confidence=4/4=1.0; support=4/14. Actual top three and order depend on settings; copy them from WEKA.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is Apriori? – An association rule mining algorithm.</li><li>What is support? – Frequency of an itemset in the dataset.</li><li>What is confidence? – Reliability of the rule when antecedent occurs.</li><li>What is antecedent? – Left side of a rule.</li><li>Where is Apriori used? – Market basket analysis.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-9" data-slip="9" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 09</span><button class="copybtn" data-copy="9" type="button">Copy Slip 09</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · J48 Decision Tree with Tree Visualization</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 140"><rect x="160" y="10" width="100" height="28" rx="8"></rect><text x="210" y="29" text-anchor="middle">Root</text><path d="M210 38 V65 M210 65 H90 M210 65 H330 M90 65 V95 M330 65 V95"></path><rect x="50" y="95" width="80" height="25" rx="8"></rect><rect x="290" y="95" width="80" height="25" rx="8"></rect><text x="90" y="112" text-anchor="middle">Leaf</text><text x="330" y="112" text-anchor="middle">Leaf</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → trees → J48.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy, confusion matrix, number of leaves and tree size.</li><li>Right-click the completed result → Visualize tree. Show splits and predicted leaf classes.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Split measure</div><code>J48 chooses splits that improve class separation</code></div>
+          <div class="formula"><div class="label">C4.5 splitting</div><code>Gain ratio = Information gain / Split information (when split information &gt; 0).</code></div><h4>Explain to examiner</h4>
+          <p>J48 is WEKA’s implementation of C4.5 decision tree. It recursively splits the data using the best attribute and produces an interpretable tree.</p>
+        <h4>Output to verify</h4><p>Accuracy = ___%; leaves = ___; tree size = ___. Show actual tree, not the conceptual example.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is J48? – WEKA implementation of C4.5 decision tree.</li><li>What is a leaf node? – Final decision/output node.</li><li>Why is a decision tree useful? – It is easy to interpret.</li><li>What is pruning? – Removing weak branches to reduce overfitting.</li><li>Is J48 supervised? – Yes.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Naive Bayes Classification</div>
+      <div class="meta"><span><b>Dataset:</b> weather.nominal.arff</span><span><b>WEKA Path:</b> Explorer → Classify → bayes → NaiveBayes</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Input features</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">Class probabilities</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Highest probability</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → weather.nominal.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → bayes → NaiveBayes.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Confirm class = play. If needed, select it and rerun.</li><li>Record Correctly Classified Instances, accuracy and Confusion Matrix. Rows = actual; columns = predicted.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Bayes theorem</div><code>P(C|X) = P(X|C) · P(C) / P(X)</code></div><div class="formula"><div class="label">Accuracy</div><code>Accuracy = (TP + TN) / (TP + TN + FP + FN) × 100</code></div>
+          <div class="formula"><div class="label">Naive Bayes prediction</div><code>Choose class maximizing P(C) × ∏ P(xᵢ|C).</code></div><h4>Explain to examiner</h4>
+          <p>Naive Bayes is a supervised probabilistic classifier. It assumes features are conditionally independent given the class. In WEKA I used 10-fold cross-validation and interpreted the confusion matrix and accuracy.</p>
+        <h4>Output to verify</h4><p>Accuracy = ___%; correct = ___ / ___; confusion matrix = ___. Use the actual WEKA result.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is Naive Bayes? – A probabilistic classifier based on Bayes theorem.</li><li>Why is it called naive? – Because it assumes conditional independence of features given the class.</li><li>What is a confusion matrix? – A table of actual vs predicted classes.</li><li>What is accuracy? – Percentage of correctly classified instances.</li><li>Is it supervised? – Yes.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · KNN Classification (k=3 vs k=5)</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify → lazy → IBk</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">New instance</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">K nearest points</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Majority class</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff; target class = class.</li><li>Classify → Choose → lazy → IBk. Click classifier name; set KNN=3 and crossValidate=False (disable internal K selection); keep distance weighting and search method unchanged.</li><li>Test options → Cross-validation, folds=10; seed=1. Click Start; note accuracy.</li><li>Click IBk options; change KNN=5 only. Repeat with same test settings.</li><li>Compare accuracies and confusion matrices; explain the better result or tie.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Euclidean distance</div><code>d(x,y) = √Σ(xᵢ - yᵢ)²</code></div>
+          <h4>Explain to examiner</h4>
+          <p>KNN classifies a new instance using the majority class of its nearest neighbors. Different K values change sensitivity and smoothing.</p>
+        <h4>Output to verify</h4><p>K=3: ___%; K=5: ___%. Better K = ___ (or tie). IBk Euclidean distance normalizes numeric ranges by default.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is KNN? – A lazy instance-based classifier.</li><li>What does K mean? – Number of nearest neighbors.</li><li>Why compare K=3 and K=5? – To find better performance.</li><li>Does KNN need normalization? – Usually yes.</li><li>Why is it called lazy? – Model is not built in advance.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-10" data-slip="10" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 10</span><button class="copybtn" data-copy="10" type="button">Copy Slip 10</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · J48 with 10-Fold Cross-Validation on cancer.arff</div>
+      <div class="meta"><span><b>Dataset:</b> cancer.arff</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 120" role="img" aria-label="Conceptual diagram"><rect x="65" y="12" width="28" height="19" rx="3" style="fill:#f59e0b"></rect><rect x="98" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="131" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="164" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="197" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="230" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="263" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="296" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="329" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="362" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><text x="4" y="26">Fold 1</text><rect x="65" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="98" y="39" width="28" height="19" rx="3" style="fill:#f59e0b"></rect><rect x="131" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="164" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="197" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="230" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="263" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="296" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="329" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="362" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><text x="4" y="53">Fold 2</text><rect x="65" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="98" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="131" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="164" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="197" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="230" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="263" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="296" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="329" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="362" y="66" width="28" height="19" rx="3" style="fill:#f59e0b"></rect><text x="4" y="80">Fold 10</text><text x="65" y="109">Blue: training · Orange: testing</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → cancer.arff; verify nominal diagnosis/class attribute.</li><li>Classify → Choose → trees → J48. Select Use training set; Start and record accuracy.</li><li>Keep classifier settings unchanged; select Cross-validation, Folds=10, seed=1; Start.</li><li>Compare both outputs. Each fold trains on nine parts and tests the held-out part. Training accuracy can be optimistic.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Accuracy</div><code>Accuracy = Correctly Classified / Total × 100</code></div>
+          <h4>Explain to examiner</h4>
+          <p>10-fold cross-validation gives a more realistic estimate than training-set evaluation because the model is tested on unseen folds.</p>
+        <h4>Output to verify</h4><p>Training set accuracy = ___%; 10-fold accuracy = ___%; difference = ___ percentage points. Do not assume either numerical value.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is cross-validation? – Repeated train-test splits using folds.</li><li>Why use 10 folds? – Common balance of bias and variance.</li><li>Why can training accuracy be higher? – Model is evaluated on the same data it learned from.</li><li>What is overfitting? – Good training performance but poor unseen-data performance.</li><li>Why use cancer.arff? – It is a classification dataset suitable for evaluation.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Random Forest vs J48</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48 / RandomForest</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Same data</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">J48 / Forest</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Compare results</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → trees → J48.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and weighted ROC Area.</li><li>Choose trees → RandomForest. Keep the same target, 10 folds and evaluation seed. Click Start.</li><li>Compare accuracy and weighted ROC Area from both results.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Random Forest idea</div><code>Combine many decision trees and aggregate their votes</code></div>
+          <h4>Explain to examiner</h4>
+          <p>J48 builds one decision tree. Random Forest builds many trees on random subsets and combines their predictions, often improving robustness.</p>
+        <h4>Output to verify</h4><p>J48 accuracy/ROC = ___ / ___; RandomForest accuracy/ROC = ___ / ___. Use same folds and dataset; report observed comparison, not a guaranteed winner.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is Random Forest? – An ensemble of decision trees.</li><li>What is an ensemble? – Combination of multiple models.</li><li>Why can Random Forest outperform J48? – Reduced variance and better generalization.</li><li>Is J48 single-tree? – Yes.</li><li>What common metric is compared? – Accuracy (and ROC if needed).</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · K-Means Clustering (k=3) on iris.arff</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Cluster → SimpleKMeans</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 120"><circle cx="80" cy="70" r="38"></circle><circle cx="210" cy="45" r="38"></circle><circle cx="320" cy="78" r="38"></circle><text x="80" y="74" text-anchor="middle">C1</text><text x="210" y="49" text-anchor="middle">C2</text><text x="320" y="82" text-anchor="middle">C3</text><path d="M80 70 L100 55 M210 45 L230 35 M320 78 L335 58"></path></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff.</li><li>Cluster → Choose → SimpleKMeans. Click algorithm name: numClusters=3, seed=10, EuclideanDistance, fastDistanceCalc=False; OK.</li><li>Select Classes to clusters evaluation and choose class so the label is withheld from inputs. Alternatively Use training set + Ignore attributes → class.</li><li>Tick Store clusters for visualization; click Start.</li><li>Read Final cluster centroids (four numeric features), cluster counts and SSE.</li><li>Right-click result → Visualize cluster assignments.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Centroid update</div><code>Each centroid is updated as the mean of points in its cluster</code></div>
+          <h4>Explain to examiner</h4>
+          <p>SimpleKMeans groups similar iris records into three clusters and reports centroids for each cluster.</p>
+        <h4>Output to verify</h4><p>Centroids for clusters 0,1,2 = ___; cluster sizes = ___; SSE = ___. Class label must not be used as a clustering feature.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is centroid? – Center of a cluster.</li><li>Why use k=3 here? – Iris naturally has three classes for comparison.</li><li>Does K-Means use class labels? – No, it is unsupervised.</li><li>What is within-cluster SSE? – Error from points to centroids.</li><li>Can clusters differ from original classes? – Yes.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-12" data-slip="12" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 12</span><button class="copybtn" data-copy="12" type="button">Copy Slip 12</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · Apriori on supermarket.arff</div>
+      <div class="meta"><span><b>Dataset:</b> supermarket.arff</span><span><b>WEKA Path:</b> Explorer → Associate → Apriori</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 110"><rect x="12" y="30" width="95" height="42" rx="10"></rect><text x="60" y="55" text-anchor="middle">Transactions</text><path d="M107 51 H165"></path><rect x="165" y="30" width="95" height="42" rx="10"></rect><text x="212" y="55" text-anchor="middle">Itemsets</text><path d="M260 51 H318"></path><rect x="318" y="30" width="90" height="42" rx="10"></rect><text x="363" y="55" text-anchor="middle">Rules</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → supermarket.arff. Confirm nominal transaction attributes.</li><li>Associate → Choose → Apriori; click algorithm name.</li><li>Set car=False, outputItemSets=True, numRules=10, metricType=Confidence, minMetric=0.9, lowerBoundMinSupport=0.1, upperBoundMinSupport=1.0, delta=0.05; OK.</li><li>Start; inspect frequent itemsets and Best rules found. If insufficient rules, lower confidence/support with examiner approval and note the change.</li><li>Interpret actual rules with support/confidence and explain product placement or promotion use.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Support</div><code>Support(A→B) = Count(A ∩ B) / N</code></div><div class="formula"><div class="label">Confidence</div><code>Confidence(A→B) = Count(A ∩ B) / Count(A)</code></div>
+          <h4>Explain to examiner</h4>
+          <p>Association rules from supermarket transactions are useful in market basket analysis, cross-selling and shelf arrangement.</p>
+        <h4>Output to verify</h4><p>Frequent itemsets = ___; top rules = ___; confidence/support = ___. Retail interpretation based on actual products in output.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is market basket analysis? – Studying products purchased together.</li><li>Why use supermarket.arff? – It represents transactional data.</li><li>What does a strong rule mean? – High support and/or confidence.</li><li>Business use? – Recommendations and promotions.</li><li>Which WEKA tab is used? – Associate.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Naive Bayes on cancer.arff with Precision and Recall</div>
+      <div class="meta"><span><b>Dataset:</b> cancer.arff</span><span><b>WEKA Path:</b> Explorer → Classify → bayes → NaiveBayes</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 145" role="img" aria-label="Conceptual diagram"><text x="242" y="15" text-anchor="middle">Predicted class</text><text x="185" y="36" text-anchor="middle">Positive</text><text x="300" y="36" text-anchor="middle">Negative</text><text x="7" y="72">Actual +</text><text x="7" y="117">Actual −</text><rect x="130" y="45" width="108" height="40" rx="7"></rect><text x="184.0" y="69.0" text-anchor="middle">TP</text><rect x="245" y="45" width="108" height="40" rx="7"></rect><text x="299.0" y="69.0" text-anchor="middle">FN</text><rect x="130" y="90" width="108" height="40" rx="7"></rect><text x="184.0" y="114.0" text-anchor="middle">FP</text><rect x="245" y="90" width="108" height="40" rx="7"></rect><text x="299.0" y="114.0" text-anchor="middle">TN</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → cancer.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → bayes → NaiveBayes.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Choose and name the positive class from the actual diagnosis labels.</li><li>Read Detailed Accuracy By Class and Confusion Matrix; rows actual, columns predicted. Identify TP, FP, FN and TN for that class.</li><li>Record its precision and recall, then calculate/interpret the values.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Precision</div><code>Precision = TP / (TP + FP)</code></div><div class="formula"><div class="label">Recall</div><code>Recall = TP / (TP + FN)</code></div><div class="formula"><div class="label">F1 score</div><code>F1 = 2PR / (P + R)</code></div>
+          <h4>Explain to examiner</h4>
+          <p>Precision shows correctness among predicted positives; recall shows how many actual positives were found.</p>
+        <h4>Output to verify</h4><p>Positive class = ___; TP/FP/FN/TN = ___; precision = ___; recall = ___; F1 = ___. Use the chosen class row, not weighted average as positive-class score.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is precision? – Correct positive predictions over all predicted positives.</li><li>What is recall? – Correct positive predictions over all actual positives.</li><li>What is F1-score? – Harmonic mean of precision and recall.</li><li>Where do we get TP, FP, FN, TN? – From confusion matrix.</li><li>Why are these useful? – They give better insight than accuracy alone.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · J48 with ROC Curve on weather.nominal.arff</div>
+      <div class="meta"><span><b>Dataset:</b> weather.nominal.arff</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 190" role="img" aria-label="Conceptual diagram"><path d="M55 15 V150 H395"></path><path d="M55 150 L395 15" stroke-dasharray="5 4"></path><path d="M55 150 V90 H105 V55 H180 V30 H280 V15 H395" stroke="#2563eb" stroke-width="3"></path><text x="225" y="182" text-anchor="middle">False positive rate (FPR)</text><text x="18" y="82" transform="rotate(-90 18 82)" text-anchor="middle">True positive rate (TPR)</text><text x="45" y="164">0</text><text x="390" y="164">1</text><text x="40" y="19">1</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → weather.nominal.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → trees → J48.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Confirm class = play. Right-click result → Visualize threshold curve → choose yes (or named positive class).</li><li>Ensure X-axis = False Positive Rate and Y-axis = True Positive Rate; read ROC Area.</li><li>Interpret sensitivity, specificity = 1 − FPR, and AUC.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Sensitivity / TPR</div><code>TPR = TP / (TP + FN)</code></div><div class="formula"><div class="label">Specificity</div><code>TN / (TN + FP)</code></div><div class="formula"><div class="label">False Positive Rate</div><code>FPR = 1 - Specificity</code></div>
+          <h4>Explain to examiner</h4>
+          <p>ROC curve plots true positive rate against false positive rate. Better classifiers push the curve closer to the top-left corner.</p>
+        <h4>Output to verify</h4><p>Positive class = ___; ROC Area = ___; sensitivity = ___; specificity = ___ at a chosen threshold. Show actual ROC plot.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is ROC? – Receiver Operating Characteristic curve.</li><li>What is ROC area? – Overall separability measure.</li><li>What is sensitivity? – True positive rate.</li><li>What is specificity? – True negative rate.</li><li>Ideal ROC curve? – Near top-left.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-13" data-slip="13" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 13</span><button class="copybtn" data-copy="13" type="button">Copy Slip 13</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · Compare J48, Naive Bayes and Random Forest</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Same dataset</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">3 classifiers</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Compare metrics</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → trees → J48.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and weighted ROC Area (ROC required for Slip 13).</li><li>Choose bayes → NaiveBayes and run with identical test settings.</li><li>Choose trees → RandomForest and run with identical test settings.</li><li>Compare the three outputs; report the observed best model or tie.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Rule</div><code>Use same dataset and same evaluation method for fair comparison</code></div>
+          <h4>Explain to examiner</h4>
+          <p>This is a fair model comparison task. Keep test settings same for all three classifiers and compare metrics.</p>
+        <h4>Output to verify</h4><p>Record all three accuracy values and, for Slip 13, all three weighted ROC Area values. Do not claim a winner before running.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>Why keep same evaluation settings? – For fair comparison.</li><li>Which classifier is probabilistic? – Naive Bayes.</li><li>Which one is tree-based? – J48 and Random Forest.</li><li>Which one is ensemble? – Random Forest.</li><li>Which metrics are compared? – Accuracy and ROC area.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Scatter Plot Visualization on iris.arff</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Visualize</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 212" role="img" aria-label="Conceptual diagram"><path d="M45 15 V153 H400"></path><circle cx="68.33" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="62.50" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="85.83" cy="132.20" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="137.40" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="147.80" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="80.00" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="147.80" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="50.83" cy="147.80" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="56.67" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="132.20" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="62.50" cy="132.20" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="137.40" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="85.83" cy="137.40" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="137.40" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="85.83" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="132.20" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="45.00" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="85.83" cy="127.00" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="97.50" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="80.00" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="80.00" cy="132.20" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="80.00" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="80.00" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="132.20" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="147.80" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="56.67" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="62.50" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="147.80" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="62.50" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="62.50" cy="137.40" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="62.50" cy="137.40" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="62.50" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="80.00" cy="121.80" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="97.50" cy="132.20" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="137.40" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="80.00" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="74.17" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="68.33" cy="142.60" r="2.6" style="fill:#2563eb;stroke:none"></circle><circle cx="260.83" cy="80.20" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="249.17" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="272.50" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="220.00" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="255.00" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="249.17" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="260.83" cy="69.80" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="179.17" cy="101.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="255.00" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="214.17" cy="80.20" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="190.83" cy="101.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="231.67" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="220.00" cy="101.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="260.83" cy="80.20" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="196.67" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="243.33" cy="80.20" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="249.17" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="225.83" cy="101.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="249.17" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="214.17" cy="95.80" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="266.67" cy="59.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="220.00" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="272.50" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="260.83" cy="90.60" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="237.50" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="243.33" cy="80.20" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="266.67" cy="80.20" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="278.33" cy="64.60" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="249.17" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="190.83" cy="101.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="208.33" cy="95.80" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="202.50" cy="101.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="214.17" cy="90.60" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="284.17" cy="69.80" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="249.17" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="249.17" cy="69.80" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="260.83" cy="75.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="243.33" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="225.83" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="220.00" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="243.33" cy="90.60" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="255.00" cy="80.20" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="220.00" cy="90.60" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="179.17" cy="101.00" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="231.67" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="231.67" cy="90.60" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="231.67" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="237.50" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="161.67" cy="95.80" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="225.83" cy="85.40" r="2.6" style="fill:#15803d;stroke:none"></circle><circle cx="336.67" cy="23.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="284.17" cy="54.20" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="330.83" cy="43.80" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="313.33" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="325.00" cy="38.60" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="371.67" cy="43.80" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="249.17" cy="64.60" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="354.17" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="325.00" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="342.50" cy="23.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="284.17" cy="49.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="295.83" cy="54.20" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="307.50" cy="43.80" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="278.33" cy="49.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="284.17" cy="28.20" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="295.83" cy="33.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="307.50" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="377.50" cy="38.60" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="389.17" cy="33.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="278.33" cy="75.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="319.17" cy="33.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="272.50" cy="49.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="377.50" cy="49.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="272.50" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="319.17" cy="43.80" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="336.67" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="266.67" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="272.50" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="313.33" cy="43.80" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="325.00" cy="69.80" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="342.50" cy="54.20" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="360.00" cy="49.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="313.33" cy="38.60" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="284.17" cy="75.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="313.33" cy="80.20" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="342.50" cy="33.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="313.33" cy="28.20" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="307.50" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="266.67" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="301.67" cy="43.80" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="313.33" cy="28.20" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="284.17" cy="33.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="284.17" cy="54.20" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="330.83" cy="33.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="319.17" cy="23.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="290.00" cy="33.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="278.33" cy="54.20" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="290.00" cy="49.00" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="301.67" cy="33.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><circle cx="284.17" cy="59.40" r="2.6" style="fill:#c2410c;stroke:none"></circle><text x="220" y="179" text-anchor="middle">Petal length (cm)</text><text x="13" y="85" transform="rotate(-90 13 85)" text-anchor="middle">Petal width (cm)</text><circle cx="45" cy="198" r="4" style="fill:#2563eb;stroke:none"></circle><text x="55" y="202">Setosa</text><circle cx="170" cy="198" r="4" style="fill:#15803d;stroke:none"></circle><text x="180" y="202">Versicolor</text><circle cx="295" cy="198" r="4" style="fill:#c2410c;stroke:none"></circle><text x="305" y="202">Virginica</text></svg><p class="diagram-note">Standard Iris dataset: petal length versus petal width (150 samples).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff.</li><li>Visualize tab → click plot for petallength vs petalwidth.</li><li>In the detailed plot set X=petallength, Y=petalwidth, Colour=class.</li><li>Inspect Setosa separation and Versicolor/Virginica overlap; show the plot.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Observation rule</div><code>Separated groups indicate good class separability</code></div>
+          <h4>Explain to examiner</h4>
+          <p>The scatter plot helps visually inspect class distribution. Setosa is usually clearly separated while Versicolor and Virginica may overlap slightly.</p>
+        <h4>Output to verify</h4><p>Show actual scatter plot with axis labels and class colours. No training or accuracy required.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>Why use a scatter plot? – To visualize relation between two attributes.</li><li>Which dataset? – iris.arff.</li><li>What is seen here? – Class clusters and overlap.</li><li>Why colour by class? – To distinguish categories.</li><li>What does overlap mean? – Classes are harder to separate.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · Save and Reload J48 Model</div>
+      <div class="meta"><span><b>Dataset:</b> cancer.arff</span><span><b>WEKA Path:</b> Explorer → Classify → J48</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Train J48</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">Save model</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Load / predict</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → cancer.arff; select nominal class.</li><li>Classify → trees → J48; select Use training set; Start.</li><li>Right-click result → Save model → cancer.model.</li><li>Right-click Result list → Load model → select cancer.model.</li><li>Test options → Supplied test set → Set → Open file; select a test ARFF with matching attribute types, order, nominal values and class.</li><li>Right-click loaded result → Re-evaluate model on current test set. Show output; no retraining needed. Use held-out data for valid future performance, not training data.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Purpose</div><code>Model persistence allows reuse without retraining</code></div>
+          <h4>Explain to examiner</h4>
+          <p>Saving the model stores the trained classifier on disk. Loading it later avoids retraining and supports future predictions.</p>
+        <h4>Output to verify</h4><p>Saved file = cancer.model; loaded model = J48; test result = ___. Test labels required to calculate accuracy.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>Why save a model? – For reuse later.</li><li>What is model persistence? – Storing a trained model.</li><li>Can loaded model be used again? – Yes.</li><li>Do we retrain after loading? – Not necessary for reuse.</li><li>Which classifier is saved here? – J48.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-21" data-slip="21" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 21</span><button class="copybtn" data-copy="21" type="button">Copy Slip 21</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · J48 with 10-Fold Cross-Validation on cancer.arff</div>
+      <div class="meta"><span><b>Dataset:</b> cancer.arff</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 120" role="img" aria-label="Conceptual diagram"><rect x="65" y="12" width="28" height="19" rx="3" style="fill:#f59e0b"></rect><rect x="98" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="131" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="164" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="197" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="230" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="263" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="296" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="329" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="362" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><text x="4" y="26">Fold 1</text><rect x="65" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="98" y="39" width="28" height="19" rx="3" style="fill:#f59e0b"></rect><rect x="131" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="164" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="197" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="230" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="263" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="296" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="329" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="362" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><text x="4" y="53">Fold 2</text><rect x="65" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="98" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="131" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="164" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="197" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="230" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="263" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="296" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="329" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="362" y="66" width="28" height="19" rx="3" style="fill:#f59e0b"></rect><text x="4" y="80">Fold 10</text><text x="65" y="109">Blue: training · Orange: testing</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → cancer.arff; verify nominal diagnosis/class attribute.</li><li>Classify → Choose → trees → J48. Select Use training set; Start and record accuracy.</li><li>Keep classifier settings unchanged; select Cross-validation, Folds=10, seed=1; Start.</li><li>Compare both outputs. Each fold trains on nine parts and tests the held-out part. Training accuracy can be optimistic.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Accuracy</div><code>Accuracy = Correctly Classified / Total × 100</code></div>
+          <h4>Explain to examiner</h4>
+          <p>10-fold cross-validation gives a more realistic estimate than training-set evaluation because the model is tested on unseen folds.</p>
+        <h4>Output to verify</h4><p>Training set accuracy = ___%; 10-fold accuracy = ___%; difference = ___ percentage points. Do not assume either numerical value.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is cross-validation? – Repeated train-test splits using folds.</li><li>Why use 10 folds? – Common balance of bias and variance.</li><li>Why can training accuracy be higher? – Model is evaluated on the same data it learned from.</li><li>What is overfitting? – Good training performance but poor unseen-data performance.</li><li>Why use cancer.arff? – It is a classification dataset suitable for evaluation.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Apriori – Compare Minimum Support 0.1 vs 0.5</div>
+      <div class="meta"><span><b>Dataset:</b> weather.nominal.arff</span><span><b>WEKA Path:</b> Explorer → Associate → Apriori</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 110"><rect x="12" y="30" width="95" height="42" rx="10"></rect><text x="60" y="55" text-anchor="middle">Transactions</text><path d="M107 51 H165"></path><rect x="165" y="30" width="95" height="42" rx="10"></rect><text x="212" y="55" text-anchor="middle">Itemsets</text><path d="M260 51 H318"></path><rect x="318" y="30" width="90" height="42" rx="10"></rect><text x="363" y="55" text-anchor="middle">Rules</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → weather.nominal.arff.</li><li>Associate → Choose → Apriori; click algorithm name.</li><li>Set car=False, metricType=Confidence, minMetric=0.9, numRules=1000, lowerBoundMinSupport=0.1, upperBoundMinSupport=1.0, delta=0.9; OK → Start. Record reported support and rule count.</li><li>Change ONLY lowerBoundMinSupport to 0.5; keep upperBoundMinSupport=1.0 and delta=0.9. Run again.</li><li>Compare reported minimum support and rule counts. Delta=0.9 makes the first tested threshold the chosen lower bound in these runs. If zero rules qualify, record that result.</li><li>Do not set upperBoundMinSupport=0.5: that can remove rules with support above 0.5. The requested number of rules caps displayed rules.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Support</div><code>Support(A→B) = Count(A ∩ B) / N</code></div><div class="formula"><div class="label">Confidence</div><code>Confidence(A→B) = Count(A ∩ B) / Count(A)</code></div>
+          <h4>Explain to examiner</h4>
+          <p>Apriori finds frequent itemsets and generates association rules. Higher support usually produces fewer rules; confidence shows reliability of a rule.</p>
+        <h4>Output to verify</h4><p>Run A (minimum support 0.1): ___ rules. Run B (minimum support 0.5): ___ rules. With same metric, higher minimum support cannot increase qualifying rules. Report actual counts, including zero.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is Apriori? – An association rule mining algorithm.</li><li>What is support? – Frequency of an itemset in the dataset.</li><li>What is confidence? – Reliability of the rule when antecedent occurs.</li><li>What is antecedent? – Left side of a rule.</li><li>Where is Apriori used? – Market basket analysis.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · SVM Classification</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff (or another suitable classification dataset)</span><span><b>WEKA Path:</b> Explorer → Classify → functions → SMO</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 150"><path d="M40 15 V130 H390"></path><path d="M110 120 L280 25" stroke-width="3"></path><path d="M90 125 L260 30" stroke-dasharray="5 4"></path><path d="M130 115 L300 20" stroke-dasharray="5 4"></path><circle cx="85" cy="95" r="4"></circle><circle cx="105" cy="80" r="4"></circle><circle cx="120" cy="100" r="4"></circle><rect x="290" y="45" width="8" height="8"></rect><rect x="315" y="35" width="8" height="8"></rect><rect x="335" y="55" width="8" height="8"></rect></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → functions → SMO.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and confusion matrix. Default SMO internally handles nominal-to-binary conversion and normalizes numeric inputs; keep defaults for this practice.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">SVM idea</div><code>Find a separating hyperplane with maximum margin</code></div>
+          <h4>Explain to examiner</h4>
+          <p>In WEKA, SMO implements Support Vector Machine for classification. It tries to maximize the margin between classes.</p>
+        <h4>Output to verify</h4><p>SMO accuracy = ___%; confusion matrix = ___.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is SVM? – Support Vector Machine.</li><li>Which WEKA classifier is used? – SMO.</li><li>Main idea? – Maximum margin hyperplane.</li><li>Is SVM supervised? – Yes.</li><li>Why normalize data before SVM? – Helps when scales differ.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-22" data-slip="22" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 22</span><button class="copybtn" data-copy="22" type="button">Copy Slip 22</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · J48 Decision Tree with Tree Visualization</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 140"><rect x="160" y="10" width="100" height="28" rx="8"></rect><text x="210" y="29" text-anchor="middle">Root</text><path d="M210 38 V65 M210 65 H90 M210 65 H330 M90 65 V95 M330 65 V95"></path><rect x="50" y="95" width="80" height="25" rx="8"></rect><rect x="290" y="95" width="80" height="25" rx="8"></rect><text x="90" y="112" text-anchor="middle">Leaf</text><text x="330" y="112" text-anchor="middle">Leaf</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → trees → J48.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy, confusion matrix, number of leaves and tree size.</li><li>Right-click the completed result → Visualize tree. Show splits and predicted leaf classes.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Split measure</div><code>J48 chooses splits that improve class separation</code></div>
+          <div class="formula"><div class="label">C4.5 splitting</div><code>Gain ratio = Information gain / Split information (when split information &gt; 0).</code></div><h4>Explain to examiner</h4>
+          <p>J48 is WEKA’s implementation of C4.5 decision tree. It recursively splits the data using the best attribute and produces an interpretable tree.</p>
+        <h4>Output to verify</h4><p>Accuracy = ___%; leaves = ___; tree size = ___. Show actual tree, not the conceptual example.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is J48? – WEKA implementation of C4.5 decision tree.</li><li>What is a leaf node? – Final decision/output node.</li><li>Why is a decision tree useful? – It is easy to interpret.</li><li>What is pruning? – Removing weak branches to reduce overfitting.</li><li>Is J48 supervised? – Yes.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Naive Bayes Classification</div>
+      <div class="meta"><span><b>Dataset:</b> weather.nominal.arff</span><span><b>WEKA Path:</b> Explorer → Classify → bayes → NaiveBayes</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Input features</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">Class probabilities</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Highest probability</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → weather.nominal.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → bayes → NaiveBayes.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Confirm class = play. If needed, select it and rerun.</li><li>Record Correctly Classified Instances, accuracy and Confusion Matrix. Rows = actual; columns = predicted.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Bayes theorem</div><code>P(C|X) = P(X|C) · P(C) / P(X)</code></div><div class="formula"><div class="label">Accuracy</div><code>Accuracy = (TP + TN) / (TP + TN + FP + FN) × 100</code></div>
+          <div class="formula"><div class="label">Naive Bayes prediction</div><code>Choose class maximizing P(C) × ∏ P(xᵢ|C).</code></div><h4>Explain to examiner</h4>
+          <p>Naive Bayes is a supervised probabilistic classifier. It assumes features are conditionally independent given the class. In WEKA I used 10-fold cross-validation and interpreted the confusion matrix and accuracy.</p>
+        <h4>Output to verify</h4><p>Accuracy = ___%; correct = ___ / ___; confusion matrix = ___. Use the actual WEKA result.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is Naive Bayes? – A probabilistic classifier based on Bayes theorem.</li><li>Why is it called naive? – Because it assumes conditional independence of features given the class.</li><li>What is a confusion matrix? – A table of actual vs predicted classes.</li><li>What is accuracy? – Percentage of correctly classified instances.</li><li>Is it supervised? – Yes.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · Compare Naive Bayes, C4.5 and Neural Network</div>
+      <div class="meta"><span><b>Dataset:</b> common dataset such as iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Same dataset</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">3 classifiers</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Compare metrics</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → bayes → NaiveBayes.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and weighted ROC Area (ROC required for Slip 13).</li><li>Choose trees → J48 and run with identical test settings.</li><li>Choose functions → MultilayerPerceptron and run with identical test settings.</li><li>Compare the three outputs; report the observed best model or tie.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Fair comparison</div><code>Same dataset + same evaluation settings</code></div>
+          <h4>Explain to examiner</h4>
+          <p>This practical is about comparative evaluation. Use one dataset and identical test settings so the comparison stays fair.</p>
+        <h4>Output to verify</h4><p>Record all three accuracy values and, for Slip 13, all three weighted ROC Area values. Do not claim a winner before running.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is C4.5 in WEKA? – J48.</li><li>Which one is probabilistic? – Naive Bayes.</li><li>Which one learns complex patterns? – Neural Network.</li><li>Why compare on same dataset? – For fairness.</li><li>Which metric is most common here? – Accuracy.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-23" data-slip="23" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 23</span><button class="copybtn" data-copy="23" type="button">Copy Slip 23</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · KNN Classification (k=3 vs k=5)</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify → lazy → IBk</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">New instance</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">K nearest points</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Majority class</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff; target class = class.</li><li>Classify → Choose → lazy → IBk. Click classifier name; set KNN=3 and crossValidate=False (disable internal K selection); keep distance weighting and search method unchanged.</li><li>Test options → Cross-validation, folds=10; seed=1. Click Start; note accuracy.</li><li>Click IBk options; change KNN=5 only. Repeat with same test settings.</li><li>Compare accuracies and confusion matrices; explain the better result or tie.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Euclidean distance</div><code>d(x,y) = √Σ(xᵢ - yᵢ)²</code></div>
+          <h4>Explain to examiner</h4>
+          <p>KNN classifies a new instance using the majority class of its nearest neighbors. Different K values change sensitivity and smoothing.</p>
+        <h4>Output to verify</h4><p>K=3: ___%; K=5: ___%. Better K = ___ (or tie). IBk Euclidean distance normalizes numeric ranges by default.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is KNN? – A lazy instance-based classifier.</li><li>What does K mean? – Number of nearest neighbors.</li><li>Why compare K=3 and K=5? – To find better performance.</li><li>Does KNN need normalization? – Usually yes.</li><li>Why is it called lazy? – Model is not built in advance.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · C4.5 Decision Tree Classification</div>
+      <div class="meta"><span><b>Dataset:</b> Use WEKA classification dataset (commonly iris.arff)</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 140"><rect x="160" y="10" width="100" height="28" rx="8"></rect><text x="210" y="29" text-anchor="middle">Root</text><path d="M210 38 V65 M210 65 H90 M210 65 H330 M90 65 V95 M330 65 V95"></path><rect x="50" y="95" width="80" height="25" rx="8"></rect><rect x="290" y="95" width="80" height="25" rx="8"></rect><text x="90" y="112" text-anchor="middle">Leaf</text><text x="330" y="112" text-anchor="middle">Leaf</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → trees → J48.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy, confusion matrix, number of leaves and tree size.</li><li>Right-click the completed result → Visualize tree. Show splits and predicted leaf classes.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Note</div><code>In WEKA, J48 is the C4.5 decision tree implementation</code></div>
+          <div class="formula"><div class="label">C4.5 splitting</div><code>Gain ratio = Information gain / Split information (when split information &gt; 0).</code></div><h4>Explain to examiner</h4>
+          <p>This is a standard decision tree classification practical using WEKA’s J48 classifier.</p>
+        <h4>Output to verify</h4><p>Accuracy = ___%; leaves = ___; tree size = ___. Show actual tree, not the conceptual example.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is C4.5? – Decision tree algorithm.</li><li>What is the WEKA implementation name? – J48.</li><li>What is a decision node? – Node where attribute-based split happens.</li><li>Can the tree be visualized? – Yes.</li><li>Is it supervised? – Yes.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · J48 with 10-Fold Cross-Validation on cancer.arff</div>
+      <div class="meta"><span><b>Dataset:</b> cancer.arff</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 120" role="img" aria-label="Conceptual diagram"><rect x="65" y="12" width="28" height="19" rx="3" style="fill:#f59e0b"></rect><rect x="98" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="131" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="164" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="197" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="230" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="263" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="296" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="329" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="362" y="12" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><text x="4" y="26">Fold 1</text><rect x="65" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="98" y="39" width="28" height="19" rx="3" style="fill:#f59e0b"></rect><rect x="131" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="164" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="197" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="230" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="263" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="296" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="329" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="362" y="39" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><text x="4" y="53">Fold 2</text><rect x="65" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="98" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="131" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="164" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="197" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="230" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="263" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="296" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="329" y="66" width="28" height="19" rx="3" style="fill:#dbeafe"></rect><rect x="362" y="66" width="28" height="19" rx="3" style="fill:#f59e0b"></rect><text x="4" y="80">Fold 10</text><text x="65" y="109">Blue: training · Orange: testing</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → cancer.arff; verify nominal diagnosis/class attribute.</li><li>Classify → Choose → trees → J48. Select Use training set; Start and record accuracy.</li><li>Keep classifier settings unchanged; select Cross-validation, Folds=10, seed=1; Start.</li><li>Compare both outputs. Each fold trains on nine parts and tests the held-out part. Training accuracy can be optimistic.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Accuracy</div><code>Accuracy = Correctly Classified / Total × 100</code></div>
+          <h4>Explain to examiner</h4>
+          <p>10-fold cross-validation gives a more realistic estimate than training-set evaluation because the model is tested on unseen folds.</p>
+        <h4>Output to verify</h4><p>Training set accuracy = ___%; 10-fold accuracy = ___%; difference = ___ percentage points. Do not assume either numerical value.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is cross-validation? – Repeated train-test splits using folds.</li><li>Why use 10 folds? – Common balance of bias and variance.</li><li>Why can training accuracy be higher? – Model is evaluated on the same data it learned from.</li><li>What is overfitting? – Good training performance but poor unseen-data performance.</li><li>Why use cancer.arff? – It is a classification dataset suitable for evaluation.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-24" data-slip="24" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 24</span><button class="copybtn" data-copy="24" type="button">Copy Slip 24</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · Naive Bayes Classification</div>
+      <div class="meta"><span><b>Dataset:</b> weather.nominal.arff</span><span><b>WEKA Path:</b> Explorer → Classify → bayes → NaiveBayes</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Input features</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">Class probabilities</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Highest probability</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → weather.nominal.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → bayes → NaiveBayes.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Confirm class = play. If needed, select it and rerun.</li><li>Record Correctly Classified Instances, accuracy and Confusion Matrix. Rows = actual; columns = predicted.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Bayes theorem</div><code>P(C|X) = P(X|C) · P(C) / P(X)</code></div><div class="formula"><div class="label">Accuracy</div><code>Accuracy = (TP + TN) / (TP + TN + FP + FN) × 100</code></div>
+          <div class="formula"><div class="label">Naive Bayes prediction</div><code>Choose class maximizing P(C) × ∏ P(xᵢ|C).</code></div><h4>Explain to examiner</h4>
+          <p>Naive Bayes is a supervised probabilistic classifier. It assumes features are conditionally independent given the class. In WEKA I used 10-fold cross-validation and interpreted the confusion matrix and accuracy.</p>
+        <h4>Output to verify</h4><p>Accuracy = ___%; correct = ___ / ___; confusion matrix = ___. Use the actual WEKA result.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is Naive Bayes? – A probabilistic classifier based on Bayes theorem.</li><li>Why is it called naive? – Because it assumes conditional independence of features given the class.</li><li>What is a confusion matrix? – A table of actual vs predicted classes.</li><li>What is accuracy? – Percentage of correctly classified instances.</li><li>Is it supervised? – Yes.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · Random Forest vs J48</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48 / RandomForest</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Same data</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">J48 / Forest</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Compare results</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → trees → J48.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and weighted ROC Area.</li><li>Choose trees → RandomForest. Keep the same target, 10 folds and evaluation seed. Click Start.</li><li>Compare accuracy and weighted ROC Area from both results.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Random Forest idea</div><code>Combine many decision trees and aggregate their votes</code></div>
+          <h4>Explain to examiner</h4>
+          <p>J48 builds one decision tree. Random Forest builds many trees on random subsets and combines their predictions, often improving robustness.</p>
+        <h4>Output to verify</h4><p>J48 accuracy/ROC = ___ / ___; RandomForest accuracy/ROC = ___ / ___. Use same folds and dataset; report observed comparison, not a guaranteed winner.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is Random Forest? – An ensemble of decision trees.</li><li>What is an ensemble? – Combination of multiple models.</li><li>Why can Random Forest outperform J48? – Reduced variance and better generalization.</li><li>Is J48 single-tree? – Yes.</li><li>What common metric is compared? – Accuracy (and ROC if needed).</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · SVM Classification</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff (or another suitable classification dataset)</span><span><b>WEKA Path:</b> Explorer → Classify → functions → SMO</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 150"><path d="M40 15 V130 H390"></path><path d="M110 120 L280 25" stroke-width="3"></path><path d="M90 125 L260 30" stroke-dasharray="5 4"></path><path d="M130 115 L300 20" stroke-dasharray="5 4"></path><circle cx="85" cy="95" r="4"></circle><circle cx="105" cy="80" r="4"></circle><circle cx="120" cy="100" r="4"></circle><rect x="290" y="45" width="8" height="8"></rect><rect x="315" y="35" width="8" height="8"></rect><rect x="335" y="55" width="8" height="8"></rect></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → functions → SMO.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and confusion matrix. Default SMO internally handles nominal-to-binary conversion and normalizes numeric inputs; keep defaults for this practice.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">SVM idea</div><code>Find a separating hyperplane with maximum margin</code></div>
+          <h4>Explain to examiner</h4>
+          <p>In WEKA, SMO implements Support Vector Machine for classification. It tries to maximize the margin between classes.</p>
+        <h4>Output to verify</h4><p>SMO accuracy = ___%; confusion matrix = ___.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is SVM? – Support Vector Machine.</li><li>Which WEKA classifier is used? – SMO.</li><li>Main idea? – Maximum margin hyperplane.</li><li>Is SVM supervised? – Yes.</li><li>Why normalize data before SVM? – Helps when scales differ.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    
+    <section class="slip" id="slip-25" data-slip="25" aria-hidden="true">
+      <div class="toolbar"><span class="sliplabel">Slip 25</span><button class="copybtn" data-copy="25" type="button">Copy Slip 25</button></div>
+      
+    <article class="qcard">
+      <div class="qhead">Q1 · Random Forest vs J48</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify → trees → J48 / RandomForest</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Same data</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">J48 / Forest</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Compare results</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → trees → J48.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and weighted ROC Area.</li><li>Choose trees → RandomForest. Keep the same target, 10 folds and evaluation seed. Click Start.</li><li>Compare accuracy and weighted ROC Area from both results.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Random Forest idea</div><code>Combine many decision trees and aggregate their votes</code></div>
+          <h4>Explain to examiner</h4>
+          <p>J48 builds one decision tree. Random Forest builds many trees on random subsets and combines their predictions, often improving robustness.</p>
+        <h4>Output to verify</h4><p>J48 accuracy/ROC = ___ / ___; RandomForest accuracy/ROC = ___ / ___. Use same folds and dataset; report observed comparison, not a guaranteed winner.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is Random Forest? – An ensemble of decision trees.</li><li>What is an ensemble? – Combination of multiple models.</li><li>Why can Random Forest outperform J48? – Reduced variance and better generalization.</li><li>Is J48 single-tree? – Yes.</li><li>What common metric is compared? – Accuracy (and ROC if needed).</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 · K-Means Clustering (k=3) on iris.arff</div>
+      <div class="meta"><span><b>Dataset:</b> iris.arff</span><span><b>WEKA Path:</b> Explorer → Cluster → SimpleKMeans</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 120"><circle cx="80" cy="70" r="38"></circle><circle cx="210" cy="45" r="38"></circle><circle cx="320" cy="78" r="38"></circle><text x="80" y="74" text-anchor="middle">C1</text><text x="210" y="49" text-anchor="middle">C2</text><text x="320" y="82" text-anchor="middle">C3</text><path d="M80 70 L100 55 M210 45 L230 35 M320 78 L335 58"></path></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff.</li><li>Cluster → Choose → SimpleKMeans. Click algorithm name: numClusters=3, seed=10, EuclideanDistance, fastDistanceCalc=False; OK.</li><li>Select Classes to clusters evaluation and choose class so the label is withheld from inputs. Alternatively Use training set + Ignore attributes → class.</li><li>Tick Store clusters for visualization; click Start.</li><li>Read Final cluster centroids (four numeric features), cluster counts and SSE.</li><li>Right-click result → Visualize cluster assignments.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Centroid update</div><code>Each centroid is updated as the mean of points in its cluster</code></div>
+          <h4>Explain to examiner</h4>
+          <p>SimpleKMeans groups similar iris records into three clusters and reports centroids for each cluster.</p>
+        <h4>Output to verify</h4><p>Centroids for clusters 0,1,2 = ___; cluster sizes = ___; SSE = ___. Class label must not be used as a clustering feature.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is centroid? – Center of a cluster.</li><li>Why use k=3 here? – Iris naturally has three classes for comparison.</li><li>Does K-Means use class labels? – No, it is unsupervised.</li><li>What is within-cluster SSE? – Error from points to centroids.</li><li>Can clusters differ from original classes? – Yes.</li></ul>
+      </section>
+    </article>
+    
+    <article class="qcard">
+      <div class="qhead">Q2 OR · Compare Naive Bayes, C4.5 and Neural Network</div>
+      <div class="meta"><span><b>Dataset:</b> common dataset such as iris.arff</span><span><b>WEKA Path:</b> Explorer → Classify</span></div>
+      <div class="diagram"><svg viewBox="0 0 420 100" role="img" aria-label="Conceptual diagram"><rect x="8" y="32" width="118" height="40" rx="7"></rect><text x="67.0" y="56.0" text-anchor="middle">Same dataset</text><path d="M126 52 L150 52"></path><path d="M144 48 L150 52 L144 56"></path><rect x="151" y="32" width="118" height="40" rx="7"></rect><text x="210.0" y="56.0" text-anchor="middle">3 classifiers</text><path d="M269 52 L293 52"></path><path d="M287 48 L293 52 L287 56"></path><rect x="294" y="32" width="118" height="40" rx="7"></rect><text x="353.0" y="56.0" text-anchor="middle">Compare metrics</text></svg><p class="diagram-note">Conceptual diagram (not WEKA output).</p></div>
+      <div class="grid2">
+        <section>
+          <h4>Steps</h4>
+          <ol><li>Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).</li><li>Classify → Choose → bayes → NaiveBayes.</li><li>Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.</li><li>Record accuracy and weighted ROC Area (ROC required for Slip 13).</li><li>Choose trees → J48 and run with identical test settings.</li><li>Choose functions → MultilayerPerceptron and run with identical test settings.</li><li>Compare the three outputs; report the observed best model or tie.</li></ol></section>
+        <section>
+          <h4>Formulas / Key points</h4>
+          <div class="formula"><div class="label">Fair comparison</div><code>Same dataset + same evaluation settings</code></div>
+          <h4>Explain to examiner</h4>
+          <p>This practical is about comparative evaluation. Use one dataset and identical test settings so the comparison stays fair.</p>
+        <h4>Output to verify</h4><p>Record all three accuracy values and, for Slip 13, all three weighted ROC Area values. Do not claim a winner before running.</p></section>
+      </div>
+      <section>
+        <h4>Viva</h4>
+        <ul><li>What is C4.5 in WEKA? – J48.</li><li>Which one is probabilistic? – Naive Bayes.</li><li>Which one learns complex patterns? – Neural Network.</li><li>Why compare on same dataset? – For fairness.</li><li>Which metric is most common here? – Accuracy.</li></ul>
+      </section>
+    </article>
+    
+      
+    </section>
+    </main>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(function(){
+'use strict';
+var allowed=['1','2','8','9','10','12','13','21','22','23','24','25'];
+function active(n,update){n=String(n);if(allowed.indexOf(n)<0)n='1';
+ document.querySelectorAll('.slip').forEach(function(el){var on=el.dataset.slip===n;el.classList.toggle('active',on);el.setAttribute('aria-hidden',String(!on));});
+ document.querySelectorAll('[data-slip-button]').forEach(function(el){var on=el.dataset.slipButton===n;el.classList.toggle('active',on);el.setAttribute('aria-pressed',String(on));});
+ if(update&&location.hash!=='#'+n){location.hash=n;} window.scrollTo(0,0);
+}
+function notify(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.mlToastTimer);window.mlToastTimer=setTimeout(function(){t.classList.remove('show');},2000);}
+function textForSlip(n){var sec=document.getElementById('slip-'+n),parts=['Slip '+String(n).padStart(2,'0')];sec.querySelectorAll('.qcard').forEach(function(card){var copy=card.cloneNode(true);copy.querySelectorAll('.diagram').forEach(function(d){d.remove();});copy.querySelectorAll('ol').forEach(function(list){Array.from(list.children).forEach(function(li,i){li.textContent=(i+1)+'. '+li.textContent;});});copy.querySelectorAll('ul li').forEach(function(li){li.textContent='• '+li.textContent;});parts.push(Array.from(copy.querySelectorAll('.qhead,.meta span,h4,li,.formula,p')).map(function(el){return el.classList.contains('formula')?el.querySelector('.label').textContent+': '+el.querySelector('code').textContent:el.textContent;}).join('\n'));});return parts.join('\n\n').replace(/\n{3,}/g,'\n\n').trim();}
+async function copy(n){var txt=textForSlip(n);try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(txt);notify('Copied Slip '+n);return;}catch(err){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();notify(ok?'Copied Slip '+n:'Copy unavailable in this browser');}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-slip-button]');if(b){active(b.dataset.slipButton,true);return;}var c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);});
+window.addEventListener('hashchange',function(){active(location.hash.slice(1),false);});active(location.hash.slice(1)||'1',false);
+})();
+</script></body></html>

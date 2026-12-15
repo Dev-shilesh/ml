@@ -1,0 +1,76 @@
+Slip 02
+
+Q1 · Neural Network with Attribute Selection
+Dataset: iris.arff
+WEKA Path: Explorer → Classify → functions → MultilayerPerceptron
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → functions → MultilayerPerceptron.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and confusion matrix.
+5. Choose meta → AttributeSelectedClassifier; click its name to open options.
+6. Set classifier = MultilayerPerceptron (same settings as first run), evaluator = CfsSubsetEval and search = BestFirst; confirm each dialog with OK.
+7. Use the same 10 folds and evaluation seed. Click Start and compare both accuracies.
+8. To display a selected feature subset separately: Select attributes → CfsSubsetEval + BestFirst → Start (full-data demonstration only).
+Formulas / Key points
+Neuron output: y = f(Σ wᵢxᵢ + b)
+Explain to examiner
+This practical compares Neural Network performance with and without attribute selection. Attribute selection removes redundant features and may improve or sometimes reduce accuracy.
+Output to verify
+MLP accuracy = ___%; attribute-selected MLP accuracy = ___%; difference = ___ percentage points. Selection is fitted inside training folds in the meta-classifier; accuracy may rise, fall or stay unchanged.
+Viva
+- What is MLP? – Multilayer Perceptron, a feed-forward neural network.
+- What is attribute selection? – Selecting relevant features only.
+- What is backpropagation? – A method to update weights using prediction error.
+- Does attribute selection always improve accuracy? – No, it depends on the dataset.
+- Which search method is used here? – BestFirst.
+
+Q2 · Sales Data Clustering – K-Means + Elbow Method
+Dataset: sales_data_sample.csv
+WEKA Path: Explorer → Preprocess → Cluster → SimpleKMeans
+Steps
+1. Preprocess → Open file → sales_data_sample.csv (CSV filter if necessary). If CSV fails due to encoding, save a UTF-8 copy.
+2. Keep numeric QUANTITYORDERED and SALES; tick all other attributes and Remove.
+3. Set class to No class for preprocessing. Apply unsupervised → attribute → ReplaceMissingValues if necessary; apply Normalize (scale=1, translation=0).
+4. Cluster → Choose → SimpleKMeans; click algorithm name. Set numClusters=1, seed=10, distanceFunction=EuclideanDistance, fastDistanceCalc=False. Keep other settings fixed.
+5. Select Use training set; tick Store clusters for visualization. Start; note Within cluster sum of squared errors.
+6. Repeat with numClusters=2,3,4,5,6,7,8; keep all other settings identical.
+7. Plot K (X-axis) against SSE (Y-axis) using the recorded results. Choose the elbow if visible; no fixed K is guaranteed.
+8. Set chosen K and run final model; show centroids, counts and Visualize cluster assignments.
+Formulas / Key points
+Euclidean distance: d(x,y) = √Σ(xᵢ - yᵢ)²
+SSE: SSE = Σ Σ ||x - μ||²
+Explain to examiner
+K-Means groups similar transactions. The elbow method selects a practical value of K by checking where SSE starts decreasing slowly.
+Output to verify
+SSE for K=1…8 = ___; chosen K = ___; final centroids and counts = ___. Graph is illustrative; plot actual values. K-Means is the selected permitted method; hierarchical clustering is not required for this solution.
+Viva
+- What is K in K-Means? – Number of clusters.
+- Why normalize data? – To avoid dominance due to feature scale differences.
+- What is SSE? – Sum of squared distances from points to centroids.
+- What is the elbow method? – Select K where SSE reduction starts flattening.
+- Is clustering supervised? – No.
+
+Q2 OR · EM Clustering
+Dataset: iris.arff
+WEKA Path: Explorer → Cluster → EM
+Steps
+1. Preprocess → Open file → iris.arff.
+2. Cluster → Choose → EM. Click algorithm name; set numClusters = 3; click OK.
+3. Select Classes to clusters evaluation; choose the nominal class attribute (class). It is withheld from clustering.
+4. Tick Store clusters for visualization. Click Start.
+5. Read clustered instances, classes-to-clusters matrix, cluster-to-class mapping and incorrectly clustered instances.
+6. Right-click result → Visualize cluster assignments; choose petallength and petalwidth.
+Formulas / Key points
+EM idea: Repeat E-step and M-step until convergence
+Label agreement (not test accuracy): (Total − incorrectly clustered instances) / Total × 100
+Explain to examiner
+EM is an unsupervised probabilistic clustering algorithm. In E-step it estimates membership probabilities and in M-step it updates cluster parameters.
+Output to verify
+Cluster count = ___; class-to-cluster matrix = ___; incorrectly clustered = ___; agreement = ___%. Unlabeled clustering has no ordinary classification accuracy.
+Viva
+- What is EM? – Expectation Maximization.
+- Is EM supervised? – No.
+- What happens in E-step? – Expected cluster membership is computed.
+- What happens in M-step? – Parameters are updated to maximize likelihood.
+- EM vs K-Means? – EM gives soft probabilistic assignment, K-Means gives hard assignment.

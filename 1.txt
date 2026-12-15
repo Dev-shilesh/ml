@@ -1,0 +1,74 @@
+Slip 01
+
+Q1 · Naive Bayes Classification
+Dataset: weather.nominal.arff
+WEKA Path: Explorer → Classify → bayes → NaiveBayes
+Steps
+1. Preprocess → Open file → weather.nominal.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → bayes → NaiveBayes.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Confirm class = play. If needed, select it and rerun.
+5. Record Correctly Classified Instances, accuracy and Confusion Matrix. Rows = actual; columns = predicted.
+Formulas / Key points
+Bayes theorem: P(C|X) = P(X|C) · P(C) / P(X)
+Accuracy: Accuracy = (TP + TN) / (TP + TN + FP + FN) × 100
+Naive Bayes prediction: Choose class maximizing P(C) × ∏ P(xᵢ|C).
+Explain to examiner
+Naive Bayes is a supervised probabilistic classifier. It assumes features are conditionally independent given the class. In WEKA I used 10-fold cross-validation and interpreted the confusion matrix and accuracy.
+Output to verify
+Accuracy = ___%; correct = ___ / ___; confusion matrix = ___. Use the actual WEKA result.
+Viva
+- What is Naive Bayes? – A probabilistic classifier based on Bayes theorem.
+- Why is it called naive? – Because it assumes conditional independence of features given the class.
+- What is a confusion matrix? – A table of actual vs predicted classes.
+- What is accuracy? – Percentage of correctly classified instances.
+- Is it supervised? – Yes.
+
+Q2 · Neural Network with Attribute Selection
+Dataset: iris.arff
+WEKA Path: Explorer → Classify → functions → MultilayerPerceptron
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → functions → MultilayerPerceptron.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and confusion matrix.
+5. Choose meta → AttributeSelectedClassifier; click its name to open options.
+6. Set classifier = MultilayerPerceptron (same settings as first run), evaluator = CfsSubsetEval and search = BestFirst; confirm each dialog with OK.
+7. Use the same 10 folds and evaluation seed. Click Start and compare both accuracies.
+8. To display a selected feature subset separately: Select attributes → CfsSubsetEval + BestFirst → Start (full-data demonstration only).
+Formulas / Key points
+Neuron output: y = f(Σ wᵢxᵢ + b)
+Explain to examiner
+This practical compares Neural Network performance with and without attribute selection. Attribute selection removes redundant features and may improve or sometimes reduce accuracy.
+Output to verify
+MLP accuracy = ___%; attribute-selected MLP accuracy = ___%; difference = ___ percentage points. Selection is fitted inside training folds in the meta-classifier; accuracy may rise, fall or stay unchanged.
+Viva
+- What is MLP? – Multilayer Perceptron, a feed-forward neural network.
+- What is attribute selection? – Selecting relevant features only.
+- What is backpropagation? – A method to update weights using prediction error.
+- Does attribute selection always improve accuracy? – No, it depends on the dataset.
+- Which search method is used here? – BestFirst.
+
+Q2 OR · EM Clustering
+Dataset: iris.arff
+WEKA Path: Explorer → Cluster → EM
+Steps
+1. Preprocess → Open file → iris.arff.
+2. Cluster → Choose → EM. Click algorithm name; set numClusters = 3; click OK.
+3. Select Classes to clusters evaluation; choose the nominal class attribute (class). It is withheld from clustering.
+4. Tick Store clusters for visualization. Click Start.
+5. Read clustered instances, classes-to-clusters matrix, cluster-to-class mapping and incorrectly clustered instances.
+6. Right-click result → Visualize cluster assignments; choose petallength and petalwidth.
+Formulas / Key points
+EM idea: Repeat E-step and M-step until convergence
+Label agreement (not test accuracy): (Total − incorrectly clustered instances) / Total × 100
+Explain to examiner
+EM is an unsupervised probabilistic clustering algorithm. In E-step it estimates membership probabilities and in M-step it updates cluster parameters.
+Output to verify
+Cluster count = ___; class-to-cluster matrix = ___; incorrectly clustered = ___; agreement = ___%. Unlabeled clustering has no ordinary classification accuracy.
+Viva
+- What is EM? – Expectation Maximization.
+- Is EM supervised? – No.
+- What happens in E-step? – Expected cluster membership is computed.
+- What happens in M-step? – Parameters are updated to maximize likelihood.
+- EM vs K-Means? – EM gives soft probabilistic assignment, K-Means gives hard assignment.

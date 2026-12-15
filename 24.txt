@@ -1,0 +1,69 @@
+Slip 24
+
+Q1 · Naive Bayes Classification
+Dataset: weather.nominal.arff
+WEKA Path: Explorer → Classify → bayes → NaiveBayes
+Steps
+1. Preprocess → Open file → weather.nominal.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → bayes → NaiveBayes.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Confirm class = play. If needed, select it and rerun.
+5. Record Correctly Classified Instances, accuracy and Confusion Matrix. Rows = actual; columns = predicted.
+Formulas / Key points
+Bayes theorem: P(C|X) = P(X|C) · P(C) / P(X)
+Accuracy: Accuracy = (TP + TN) / (TP + TN + FP + FN) × 100
+Naive Bayes prediction: Choose class maximizing P(C) × ∏ P(xᵢ|C).
+Explain to examiner
+Naive Bayes is a supervised probabilistic classifier. It assumes features are conditionally independent given the class. In WEKA I used 10-fold cross-validation and interpreted the confusion matrix and accuracy.
+Output to verify
+Accuracy = ___%; correct = ___ / ___; confusion matrix = ___. Use the actual WEKA result.
+Viva
+- What is Naive Bayes? – A probabilistic classifier based on Bayes theorem.
+- Why is it called naive? – Because it assumes conditional independence of features given the class.
+- What is a confusion matrix? – A table of actual vs predicted classes.
+- What is accuracy? – Percentage of correctly classified instances.
+- Is it supervised? – Yes.
+
+Q2 · Random Forest vs J48
+Dataset: iris.arff
+WEKA Path: Explorer → Classify → trees → J48 / RandomForest
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → trees → J48.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and weighted ROC Area.
+5. Choose trees → RandomForest. Keep the same target, 10 folds and evaluation seed. Click Start.
+6. Compare accuracy and weighted ROC Area from both results.
+Formulas / Key points
+Random Forest idea: Combine many decision trees and aggregate their votes
+Explain to examiner
+J48 builds one decision tree. Random Forest builds many trees on random subsets and combines their predictions, often improving robustness.
+Output to verify
+J48 accuracy/ROC = ___ / ___; RandomForest accuracy/ROC = ___ / ___. Use same folds and dataset; report observed comparison, not a guaranteed winner.
+Viva
+- What is Random Forest? – An ensemble of decision trees.
+- What is an ensemble? – Combination of multiple models.
+- Why can Random Forest outperform J48? – Reduced variance and better generalization.
+- Is J48 single-tree? – Yes.
+- What common metric is compared? – Accuracy (and ROC if needed).
+
+Q2 OR · SVM Classification
+Dataset: iris.arff (or another suitable classification dataset)
+WEKA Path: Explorer → Classify → functions → SMO
+Steps
+1. Preprocess → Open file → iris.arff. Select the nominal target class (last attribute if appropriate).
+2. Classify → Choose → functions → SMO.
+3. Test options → Cross-validation; Folds = 10. Keep evaluation seed = 1 (More options) for comparisons. Click Start.
+4. Record accuracy and confusion matrix. Default SMO internally handles nominal-to-binary conversion and normalizes numeric inputs; keep defaults for this practice.
+Formulas / Key points
+SVM idea: Find a separating hyperplane with maximum margin
+Explain to examiner
+In WEKA, SMO implements Support Vector Machine for classification. It tries to maximize the margin between classes.
+Output to verify
+SMO accuracy = ___%; confusion matrix = ___.
+Viva
+- What is SVM? – Support Vector Machine.
+- Which WEKA classifier is used? – SMO.
+- Main idea? – Maximum margin hyperplane.
+- Is SVM supervised? – Yes.
+- Why normalize data before SVM? – Helps when scales differ.
